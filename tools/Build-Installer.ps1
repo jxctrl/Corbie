@@ -107,7 +107,8 @@ if (-not $SkipPublish) {
 
     Write-Host 'Publishing (self-contained, win-x64, Release) ...'
     & $dotnet publish (Join-Path $root 'src\Vision.Desktop\Vision.Desktop.csproj') `
-        -c Release -r win-x64 --self-contained true -o $PublishDir -p:Version=$Version --nologo
+        -c Release -r win-x64 --self-contained true -o $PublishDir -p:Version=$Version `
+        -p:DebugType=none -p:DebugSymbols=false --nologo     # no symbols: the installer does not ship them, and they carry build paths
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed (exit code $LASTEXITCODE)." }
 }
 

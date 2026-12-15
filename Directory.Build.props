@@ -9,4 +9,11 @@
     <Authors>Adam Osmański, Corbie contributors</Authors>
     <Copyright>Copyright © 2026 Adam Osmański. Modifications Copyright © 2026 Corbie contributors.</Copyright>
   </PropertyGroup>
+
+  <!-- Privacy and reproducibility: do not record the build machine's folder names (they contain the Windows user name)
+       in the binaries or their debug information. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
 </Project>
