@@ -7,7 +7,7 @@ Corbie is an **experimental preview**. Only the latest release receives fixes.
 | Version | Supported |
 |---|---|
 | 2.2.x (preview) | yes |
-| earlier versions of the original Vision project | no, see the original repository |
+| the original Vision project (any version, including 3.x) | no, see the original repository |
 
 ## Reporting a vulnerability
 

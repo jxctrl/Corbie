@@ -58,7 +58,7 @@ dotnet test  Vision.Windows.slnf -c Release
 
 ## Staying in sync with the original project
 
-The original project may keep evolving. To bring its changes in:
+The original project keeps evolving: its 3.0.0 (shared `Vision.Desktop.Core`, Windows and Linux hosts, its own hand-gesture trigger) is **not merged into Corbie yet**. Corbie's default branch is `corbie`, which branches from the original's 2.1.1; `main` is an untouched copy of the original `main`. A trial merge of 3.0.0 into Corbie produced about 50 conflicting paths, many of them design decisions (two hand-gesture implementations, the split of the old `Vision.Desktop` project, where the Windows-only 3D renderer belongs), so please discuss in an issue before starting. To bring the original's changes in:
 
 ```powershell
 git remote add upstream https://github.com/adamosmanski/Vision.git
