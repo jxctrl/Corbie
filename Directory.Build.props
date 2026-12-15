@@ -11,9 +11,12 @@
   </PropertyGroup>
 
   <!-- Privacy and reproducibility: do not record the build machine's folder names (they contain the Windows user name)
-       in the binaries or their debug information. -->
+       in the binaries or their debug information. Test projects are left out: they are never shipped, and
+       UiContractTests finds the sources through [CallerFilePath], which needs the real path. -->
   <PropertyGroup>
     <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">
     <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
   </PropertyGroup>
 </Project>
