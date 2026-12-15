@@ -11,8 +11,8 @@ public class DefaultCameraTests
     [Fact]
     public void BuiltInCamera_IsTheDefault_NotThePhoneInput()
     {
-        var items = new[] { VideoSourceItem.Phone, Camera("Lenovo Camera Group") };
-        Assert.Equal("Lenovo Camera Group", SourcesViewModel.PickDefaultCamera(items)!.Name);
+        var items = new[] { VideoSourceItem.Phone, Camera("Built-in Webcam") };
+        Assert.Equal("Built-in Webcam", SourcesViewModel.PickDefaultCamera(items)!.Name);
     }
 
     [Fact]
@@ -21,7 +21,7 @@ public class DefaultCameraTests
         var items = new[]
         {
             VideoSourceItem.Phone,
-            Camera("Redmi Note 13 Pro+ 5G (Windows Virtual Camera)"),
+            Camera("Example Phone (Windows Virtual Camera)"),
             Camera("Integrated Camera"),
         };
         Assert.Equal("Integrated Camera", SourcesViewModel.PickDefaultCamera(items)!.Name);
@@ -40,19 +40,19 @@ public class DefaultCameraTests
     public void RememberedSource_IsIgnored_UnlessTheUserChoseIt()
     {
         // What upstream left behind on a machine: the phone-linked virtual camera, never picked on purpose here.
-        var phoneLink = Camera("Redmi Note 13 Pro+ 5G (Windows Virtual Camera)");
-        var items = new[] { VideoSourceItem.Phone, phoneLink, Camera("Lenovo Camera Group") };
+        var phoneLink = Camera("Example Phone (Windows Virtual Camera)");
+        var items = new[] { VideoSourceItem.Phone, phoneLink, Camera("Built-in Webcam") };
 
         var chosen = SourcesViewModel.ChooseInitialSource(items, phoneLink.Id, lastSourceIsUserChoice: false);
 
-        Assert.Equal("Lenovo Camera Group", chosen.Name);
+        Assert.Equal("Built-in Webcam", chosen.Name);
     }
 
     [Fact]
     public void RememberedSource_IsRestored_WhenTheUserChoseIt()
     {
         var usb = Camera("USB Webcam");
-        var items = new[] { VideoSourceItem.Phone, Camera("Lenovo Camera Group"), usb };
+        var items = new[] { VideoSourceItem.Phone, Camera("Built-in Webcam"), usb };
 
         Assert.Same(usb, SourcesViewModel.ChooseInitialSource(items, usb.Id, lastSourceIsUserChoice: true));
         Assert.Same(VideoSourceItem.Phone, SourcesViewModel.ChooseInitialSource(items, VideoSourceItem.PhoneId, lastSourceIsUserChoice: true));
@@ -61,9 +61,9 @@ public class DefaultCameraTests
     [Fact]
     public void UserChoice_ThatIsGone_FallsBackToTheBuiltInCamera_NotThePhone()
     {
-        var items = new[] { VideoSourceItem.Phone, Camera("Lenovo Camera Group") };
+        var items = new[] { VideoSourceItem.Phone, Camera("Built-in Webcam") };
 
-        Assert.Equal("Lenovo Camera Group",
+        Assert.Equal("Built-in Webcam",
             SourcesViewModel.ChooseInitialSource(items, "id-unplugged", lastSourceIsUserChoice: true).Name);
     }
 
@@ -71,9 +71,9 @@ public class DefaultCameraTests
     [InlineData("DirectShow Softcam", true)]
     [InlineData("Vision Virtual Camera", true)]
     [InlineData("vision virtual camera", true)]
-    [InlineData("Lenovo Camera Group", false)]
+    [InlineData("Built-in Webcam", false)]
     [InlineData("Integrated Camera", false)]
-    [InlineData("Redmi Note 13 Pro+ 5G (Windows Virtual Camera)", false)]
+    [InlineData("Example Phone (Windows Virtual Camera)", false)]
     public void OwnVirtualCamera_IsNeverOfferedAsInput(string name, bool isOwn) =>
         Assert.Equal(isOwn, SoftcamCamera.IsOwnDevice(name));
 }
