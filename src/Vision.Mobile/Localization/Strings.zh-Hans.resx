@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>未连接</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>正在查找电脑...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>未找到电脑。请确认电脑上已运行 Vision，且两台设备连接在同一个 Wi-Fi 网络。</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>未找到电脑。请确认电脑上已运行 Corbie，且两台设备连接在同一个 Wi-Fi 网络。</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>正在连接 {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>已连接到 {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>未获得摄像头权限</value></data>
@@ -25,7 +25,7 @@
   <data name="Label_Language" xml:space="preserve"><value>语言</value></data>
   <data name="Language_Auto" xml:space="preserve"><value>自动 (系统)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>如何连接</value></data>
-  <data name="Help_Step1" xml:space="preserve"><value>在电脑上启动 Vision。</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>在电脑上启动 Corbie。</value></data>
   <data name="Help_Step2" xml:space="preserve"><value>手机和电脑必须连接到同一个 Wi-Fi 网络。</value></data>
   <data name="Help_Step3" xml:space="preserve"><value>点击“连接电脑”，然后在 Teams 或 Zoom 中选择“DirectShow Softcam”摄像头。</value></data>
   <data name="Button_Close" xml:space="preserve"><value>关闭</value></data>

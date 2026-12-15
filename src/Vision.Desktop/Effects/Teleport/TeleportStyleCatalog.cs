@@ -8,7 +8,7 @@ public static class TeleportStyleCatalog
     public static IReadOnlyList<ITeleportStyle> CreateAll() =>
     [
         new BlinkTeleportStyle(),
-        new CrowTeleportStyle(new ProceduralCrowSprites()),
+        new CrowSwarmTeleportStyle(),
         new LightBeamTeleportStyle(),
         new SubstitutionTeleportStyle(),
         new VortexTeleportStyle(),

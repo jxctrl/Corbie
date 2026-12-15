@@ -6,7 +6,6 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>正在启动...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>使用所选样式传送 (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>请选择自定义背景以使用传送</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>无法更改开机自启: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>显卡 (推荐)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>处理器 (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>重置画面</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>传送 (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>添加背景...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需配合自定义背景使用。快捷键: T。</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>灵感来源: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光束颜色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub 项目</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ 请我喝杯咖啡</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision 是免费的。如果它对你有帮助，欢迎支持这个项目。</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ 支持原版 Vision</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie 基于 Adam Osmański 的 Vision 项目。这会打开原项目的支持页面。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>虚拟摄像头</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“DirectShow Softcam”摄像头。</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>请先启动 Vision，再启动通话应用。</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>请先启动 Corbie，再启动通话应用。</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>电脑摄像头</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>一个摄像头同时只能被一个应用使用 – 请不要在 Teams 中同时选择它。</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>没有画面? 请在 Windows 隐私设置中允许桌面应用访问摄像头。</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>最大化</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>向下还原</value></data>
   <data name="Window.Close" xml:space="preserve"><value>关闭</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Vision 有新版本可用：{0}。</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Corbie 有新版本可用：{0}。</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>正在下载版本 {0}… {1}%</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>版本 {0} 已就绪，将在关闭 Vision 时安装。</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>版本 {0} 已就绪，将在关闭 Corbie 时安装。</value></data>
   <data name="Update.Install" xml:space="preserve"><value>更新</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>立即安装</value></data>
   <data name="Update.Download" xml:space="preserve"><value>下载</value></data>

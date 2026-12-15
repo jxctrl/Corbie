@@ -33,7 +33,7 @@ public sealed class InpaintConcealment : IConcealment
 
     public void Observe(Mat frame, Mat personMask) { }
 
-    public void Render(Mat frame, Mat personMask, Mat scene, bool fullyHidden)
+    public void Render(Mat frame, Mat personMask, Mat scene, bool fullyHidden, bool repeated = false)
     {
         Cv2.Resize(frame, _frameSmall, _smallSize, 0, 0, InterpolationFlags.Area);
         Cv2.Resize(personMask, _maskSmall, _smallSize, 0, 0, InterpolationFlags.Area);

@@ -6,7 +6,6 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Iniciando...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teletransporte com o estilo escolhido (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Escolha um fundo personalizado para usar o teletransporte</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Não foi possível alterar a inicialização automática: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Placa de vídeo (recomendado)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processador (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Redefinir imagem</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teletransporte (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Adicionar fundo...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funciona com um fundo personalizado. Atalho: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirado em {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Cor do raio</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projeto no GitHub</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ Me pague um café</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>O Vision é gratuito. Se ele for útil para você, você pode apoiar o projeto.</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Apoie o Vision original</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>O Corbie é baseado no projeto Vision de Adam Osmański. Abre a página de apoio do projeto original.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Câmera virtual</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>No Teams, Zoom ou Discord, escolha a câmera “DirectShow Softcam”.</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Abra primeiro o Vision e depois o aplicativo de chamadas.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Abra primeiro o Corbie e depois o aplicativo de chamadas.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Câmera do computador</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Uma câmera só pode ser usada por um aplicativo de cada vez – não a escolha também no Teams.</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Sem imagem? Permita que aplicativos da área de trabalho acessem a câmera nas configurações de privacidade do Windows.</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Maximizar</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Restaurar</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Fechar</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Uma nova versão do Vision está disponível: {0}.</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Uma nova versão do Corbie está disponível: {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>Baixando a versão {0}… {1}%</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>A versão {0} está pronta. Será instalada ao fechar o Vision.</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>A versão {0} está pronta. Será instalada ao fechar o Corbie.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Atualizar</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Instalar agora</value></data>
   <data name="Update.Download" xml:space="preserve"><value>Baixar</value></data>

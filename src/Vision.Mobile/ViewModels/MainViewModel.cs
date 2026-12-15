@@ -62,7 +62,7 @@ public sealed partial class MainViewModel : ObservableObject
         .. Loc.Languages.Select(l => new LocalizedText(() => l.NativeName)),
     ];
 
-    public string AppVersion { get; } = "Vision " + AppInfo.Current.VersionString;
+    public string AppVersion { get; } = "Corbie " + AppInfo.Current.VersionString;
 
     [ObservableProperty]
     public partial string Status { get; set; }

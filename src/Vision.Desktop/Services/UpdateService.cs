@@ -14,8 +14,8 @@ public sealed record UpdateInfo(Version Version, string InstallerUrl, string Pag
 
 public sealed partial class UpdateService : IDisposable
 {
-    private const string Owner = "adamosmanski";
-    private const string Repository = "Vision";
+    private const string Owner = AppLinks.Owner;
+    private const string Repository = AppLinks.Repository;
     private const string ReleasesUrl = $"https://api.github.com/repos/{Owner}/{Repository}/releases?per_page=20";
     private const string DownloadPrefix = $"https://github.com/{Owner}/{Repository}/releases/download/";
     private const int ErrorCancelled = 1223;
@@ -25,7 +25,7 @@ public sealed partial class UpdateService : IDisposable
     public UpdateService()
     {
         _http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"Vision/{CurrentVersion}");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppLinks.Repository}/{CurrentVersion}");
         _http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
     }
 
@@ -33,7 +33,7 @@ public sealed partial class UpdateService : IDisposable
 
     public static bool IsInstalled => File.Exists(Path.Combine(AppContext.BaseDirectory, "unins000.exe"));
 
-    private static string DownloadFolder => Path.Combine(Path.GetTempPath(), "Vision", "Updates");
+    private static string DownloadFolder => Path.Combine(Path.GetTempPath(), AppLinks.Repository, "Updates");
 
     public async Task<UpdateInfo?> CheckAsync(CancellationToken cancellationToken = default)
     {
@@ -61,7 +61,7 @@ public sealed partial class UpdateService : IDisposable
     public async Task<string> DownloadAsync(UpdateInfo update, IProgress<double>? progress, CancellationToken cancellationToken = default)
     {
         Directory.CreateDirectory(DownloadFolder);
-        var target = Path.Combine(DownloadFolder, $"Vision-Setup-{update.Version.ToString(3)}.exe");
+        var target = Path.Combine(DownloadFolder, $"{AppLinks.InstallerPrefix}{update.Version.ToString(3)}.exe");
 
         if (File.Exists(target) && await IsValidAsync(target, update, cancellationToken))
         {
@@ -158,7 +158,7 @@ public sealed partial class UpdateService : IDisposable
         return Version.TryParse(text, out var version) ? version : new Version(0, 0, 0);
     }
 
-    [GeneratedRegex(@"^Vision-Setup-(\d+\.\d+\.\d+)\.exe$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex($@"^{AppLinks.InstallerPrefix}(\d+\.\d+\.\d+)\.exe$", RegexOptions.IgnoreCase)]
     private static partial Regex InstallerName();
 
     public void Dispose() => _http.Dispose();

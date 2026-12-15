@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Bağlı değil</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Bilgisayar aranıyor...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Bilgisayar bulunamadı. Vision'ın bilgisayarda çalıştığından ve iki cihazın aynı Wi-Fi ağında olduğundan emin olun.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Bilgisayar bulunamadı. Corbie'ın bilgisayarda çalıştığından ve iki cihazın aynı Wi-Fi ağında olduğundan emin olun.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>{0} cihazına bağlanılıyor...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>{0} ile bağlantı kuruldu</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Kamera izni reddedildi</value></data>
@@ -25,7 +25,7 @@
   <data name="Label_Language" xml:space="preserve"><value>Dil</value></data>
   <data name="Language_Auto" xml:space="preserve"><value>Otomatik (sistem)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Nasıl bağlanılır</value></data>
-  <data name="Help_Step1" xml:space="preserve"><value>Bilgisayarda Vision'ı başlatın.</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Bilgisayarda Corbie'ı başlatın.</value></data>
   <data name="Help_Step2" xml:space="preserve"><value>Telefon ve bilgisayar aynı Wi-Fi ağında olmalıdır.</value></data>
   <data name="Help_Step3" xml:space="preserve"><value>“Bilgisayara bağlan” düğmesine dokunun, ardından Teams veya Zoom'da “DirectShow Softcam” kamerasını seçin.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Kapat</value></data>

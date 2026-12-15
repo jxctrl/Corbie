@@ -34,7 +34,7 @@ public enum UpdateState
 
 public sealed partial class UpdatesViewModel : ObservableObject, IDisposable
 {
-    private const string ReleasesPage = "https://github.com/adamosmanski/Vision/releases";
+    private const string ReleasesPage = AppLinks.ReleasesUrl;
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(24);
     private static readonly TimeSpan FirstCheckDelay = TimeSpan.FromSeconds(10);
 

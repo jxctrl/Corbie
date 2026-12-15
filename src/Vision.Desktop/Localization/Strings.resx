@@ -5,8 +5,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Starting...</value></data>
-  <data name="Teleport.HintReady" xml:space="preserve"><value>Teleport with the selected style (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Choose a custom background to use teleport</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>Teleport with the selected style (T or F11)</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Couldn't change the startup setting: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Graphics card (recommended)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processor (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Reset image</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleport (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Add background...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Works with a custom background. Shortcut: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspired by {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Beam color</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Project on GitHub</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ Buy me a coffee</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision is free. If you find it useful, you can support the project.</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Support the original Vision</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie is based on the Vision project by Adam Osmański. This opens the original project's support page.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Virtual camera</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>In Teams, Zoom or Discord, choose the “DirectShow Softcam” camera.</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Start Vision first, then your calling app.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Start Corbie first, then your calling app.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Computer camera</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Only one app can use a camera at a time – don't select it in Teams as well.</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>No picture? Allow desktop apps to access the camera in Windows privacy settings.</value></data>
@@ -96,7 +94,7 @@
   <data name="Help.PhoneWifi" xml:space="preserve"><value>The computer and the phone must be on the same Wi-Fi network.</value></data>
   <data name="Help.PhonePorts" xml:space="preserve"><value>Ports: 5000 (TCP, video), 5001 (UDP, discovery).</value></data>
   <data name="Help.Shortcuts" xml:space="preserve"><value>Keyboard shortcuts</value></data>
-  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – teleport</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T or F11 – hide / show yourself (Corbie window)</value></data>
   <data name="Settings.MirrorTitle" xml:space="preserve"><value>Mirror when a source is selected</value></data>
   <data name="Settings.MirrorCameras" xml:space="preserve"><value>Computer cameras</value></data>
   <data name="Settings.MirrorPhone" xml:space="preserve"><value>Phone</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Maximize</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Restore down</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Close</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>A new version of Vision is available: {0}.</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>A new version of Corbie is available: {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>Downloading version {0}… {1}%</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Version {0} is ready. It will be installed when you close Vision.</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Version {0} is ready. It will be installed when you close Corbie.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Update</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Install now</value></data>
   <data name="Update.Download" xml:space="preserve"><value>Download</value></data>
@@ -133,4 +131,75 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Don't check for updates</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Teleport.HintReadyRoom" xml:space="preserve"><value>Teleport with the selected style (T, F11 or {0})</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Turn on teleport without a background in the Teleport panel, or choose a custom background</value></data>
+  <data name="Teleport.NotReady" xml:space="preserve"><value>Teleport is not ready yet: turn on real-room teleport or choose a custom background</value></data>
+  <data name="Room.Active" xml:space="preserve"><value>Real-room teleport is on ({0}). Calibrate the empty room once (Teleport panel) before the first use.</value></data>
+  <data name="Seal.Tiger" xml:space="preserve"><value>Tiger seal (hands joined)</value></data>
+  <data name="Seal.OpenPalms" xml:space="preserve"><value>Two open palms (experimental)</value></data>
+  <data name="Seal.Custom" xml:space="preserve"><value>My own seal</value></data>
+  <data name="Seal.TigerHint" xml:space="preserve"><value>Join your hands in front of the camera with the index fingers pointing up, and hold for a moment.</value></data>
+  <data name="Seal.OpenPalmsHint" xml:space="preserve"><value>Raise both open hands, fingers spread. Experimental: not yet tested on real footage.</value></data>
+  <data name="Seal.CustomEmpty" xml:space="preserve"><value>No seal recorded yet. Make the pose in front of the camera and press "Record seal".</value></data>
+  <data name="Seal.CustomHint" xml:space="preserve"><value>Your recorded seal is used. Press "Record seal" again to replace it.</value></data>
+  <data name="Seal.HoldFormat" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Seal.RecordNeedsDetector" xml:space="preserve"><value>Turn on real-room teleport (or choose a background) first: the hand detector runs only while teleport is available.</value></data>
+  <data name="Seal.Recording" xml:space="preserve"><value>Hold the pose in front of the camera...</value></data>
+  <data name="Seal.Recorded" xml:space="preserve"><value>Seal recorded.</value></data>
+  <data name="Seal.RecordNoHand" xml:space="preserve"><value>No hand was seen. Make the pose clearly in front of the camera and try again.</value></data>
+  <data name="Seal.LoadFailed" xml:space="preserve"><value>Hand detection could not start: {0}</value></data>
+  <data name="Hotkey.NeedsModifier" xml:space="preserve"><value>A hotkey needs Ctrl, Alt, Shift or Win plus a key.</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>The hotkey {0} is not active: {1}. Pick another combination.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Works in your real room (no background needed) or with a custom background. Start it with a hand seal, the T key or the global hotkey.</value></data>
+  <data name="Ui.CrowsTitle" xml:space="preserve"><value>Crows</value></data>
+  <data name="Ui.CrowCount" xml:space="preserve"><value>Number of crows</value></data>
+  <data name="Ui.RedFlash" xml:space="preserve"><value>Red flash at the start</value></data>
+  <data name="Ui.RealRoomTitle" xml:space="preserve"><value>Real room</value></data>
+  <data name="Ui.RealRoom" xml:space="preserve"><value>Teleport without a background</value></data>
+  <data name="Ui.RealRoomInfo" xml:space="preserve"><value>Corbie replaces you with the real, empty room. A webcam cannot see behind you, so it needs one calibration: you leave the frame and Corbie records the empty room for several seconds. Nothing is guessed or blurred; without a calibration the effect does not start.</value></data>
+  <data name="Ui.SealTitle" xml:space="preserve"><value>Hand seal</value></data>
+  <data name="Ui.SealEnabled" xml:space="preserve"><value>Start teleport with a hand seal</value></data>
+  <data name="Ui.RecordSeal" xml:space="preserve"><value>Record seal</value></data>
+  <data name="Ui.SealSensitivity" xml:space="preserve"><value>Sensitivity</value></data>
+  <data name="Ui.SealStrict" xml:space="preserve"><value>fewer false triggers</value></data>
+  <data name="Ui.SealPermissive" xml:space="preserve"><value>easier to trigger</value></data>
+  <data name="Ui.SealHold" xml:space="preserve"><value>Hold time</value></data>
+  <data name="Ui.HotkeyTitle" xml:space="preserve"><value>Global hotkey</value></data>
+  <data name="Ui.HotkeyEnabled" xml:space="preserve"><value>Teleport with a hotkey, even from other apps</value></data>
+  <data name="Ui.HotkeyReset" xml:space="preserve"><value>Default</value></data>
+  <data name="Ui.HotkeyCaptureHint" xml:space="preserve"><value>Click here and press the new key combination</value></data>
+  <data name="Ui.HotkeyPasteWarning" xml:space="preserve"><value>Ctrl+Shift+V is also "paste as plain text" in many apps, including Teams. While Corbie runs, this hotkey takes over that shortcut everywhere: change it if you need it.</value></data>
+  <data name="Help.ShortcutHotkey" xml:space="preserve"><value>Global hotkey (Teleport panel) and F11 – hide / show yourself while another app is in front</value></data>
+  <data name="Calib.Title" xml:space="preserve"><value>Calibrate the empty room</value></data>
+  <data name="Calib.StepOut" xml:space="preserve"><value>Step completely out of the camera view and keep the room still. Recording starts by itself once the frame is empty.</value></data>
+  <data name="Calib.HoldStill" xml:space="preserve"><value>The frame looks empty. Stay out of view and keep still...</value></data>
+  <data name="Calib.Capturing" xml:space="preserve"><value>Recording the empty room... {0} s left. Stay out of view.</value></data>
+  <data name="Calib.SomeoneEntered" xml:space="preserve"><value>Something moved in the frame, so the recording was discarded. Step out of view and keep the room still; it restarts by itself.</value></data>
+  <data name="Calib.Building" xml:space="preserve"><value>Building the clean room picture...</value></data>
+  <data name="Calib.Done" xml:space="preserve"><value>Done. The empty room is saved. You can step back in front of the camera.</value></data>
+  <data name="Calib.TimedOut" xml:space="preserve"><value>The frame did not become empty within 2 minutes, so the calibration was cancelled. Try again.</value></data>
+  <data name="Calib.TooDark" xml:space="preserve"><value>The room is too dark to make a usable picture. Turn on a light and calibrate again.</value></data>
+  <data name="Calib.Unstable" xml:space="preserve"><value>The picture was not steady (changing light, a screen, a person or an auto-exposure that kept moving). Try again with a still room.</value></data>
+  <data name="Calib.Failed" xml:space="preserve"><value>The calibration failed. Try again.</value></data>
+  <data name="Calib.Saved" xml:space="preserve"><value>Clean room saved. The teleport will now replace you with it.</value></data>
+  <data name="Calib.SaveFailed" xml:space="preserve"><value>The clean room could not be saved ({0}); it is used for this session only.</value></data>
+  <data name="Calib.NeedsCamera" xml:space="preserve"><value>Start the camera first: the clean room is recorded from the camera that is in use.</value></data>
+  <data name="Calib.NeedsVisible" xml:space="preserve"><value>Calibrate while you are visible: bring yourself back first (seal, F11 or the Teleport button).</value></data>
+  <data name="Teleport.NeedsPlate" xml:space="preserve"><value>Calibrate the empty room first (Teleport panel, "Calibrate empty room"). Corbie does not guess or blur what is behind you.</value></data>
+  <data name="Teleport.Calibrating" xml:space="preserve"><value>The empty room is being recorded. The teleport is paused until it is done.</value></data>
+  <data name="Teleport.HintNeedsPlate" xml:space="preserve"><value>Calibrate the empty room first (Teleport panel); then teleport with the selected style</value></data>
+  <data name="Teleport.HiddenBanner" xml:space="preserve"><value>Hidden. Make the hand seal again, or press F11 / {0}, to come back.</value></data>
+  <data name="Room.PlateMissing" xml:space="preserve"><value>No clean room saved for this camera yet. Calibrate it once so the teleport can show the real, empty room.</value></data>
+  <data name="Room.PlateInfo" xml:space="preserve"><value>Clean room saved {0} ({1} frames).</value></data>
+  <data name="Room.PlateRotated" xml:space="preserve"><value>The saved clean room was recorded with a different image rotation. Calibrate again.</value></data>
+  <data name="Room.PlateMismatch" xml:space="preserve"><value>The room looks different from the saved picture (moved camera or changed room): calibrate again.</value></data>
+  <data name="Room.ActiveWithPlate" xml:space="preserve"><value>Real-room teleport is on ({0}); the saved clean room is used.</value></data>
+  <data name="Backgrounds.RecoveryGaveUp" xml:space="preserve"><value>Background processing failed repeatedly, so the effect is unavailable. If you are hidden you can still come back (seal, F11 or the Teleport button).</value></data>
+  <data name="Hotkey.BackupFailed" xml:space="preserve"><value>F11 could not be registered ({0}). It still works while the Corbie window has the focus.</value></data>
+  <data name="Ui.CalibrateRoom" xml:space="preserve"><value>Calibrate empty room</value></data>
+  <data name="Ui.CalibrateRoomHint" xml:space="preserve"><value>Records the empty room for about 6 seconds after you step out of the frame. The picture is saved on this computer and used to replace you.</value></data>
+  <data name="Ui.CalibrationCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Ui.CalibrationOk" xml:space="preserve"><value>OK</value></data>
+  <data name="Ui.BackupHotkeyEnabled" xml:space="preserve"><value>Also use F11 as a backup shortcut</value></data>
+  <data name="Ui.BackupHotkeyInfo" xml:space="preserve"><value>F11 works in every app. While Corbie runs it no longer toggles full screen in a browser; turn it off here if you need that.</value></data>
 </root>

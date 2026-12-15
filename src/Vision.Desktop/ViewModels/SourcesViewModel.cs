@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -13,6 +13,7 @@ public sealed partial class SourcesViewModel(AppSettings settings) : ObservableO
 {
     private VideoSourceItem? _selected;
     private bool _refreshing;
+    private bool _automatic;
 
     public ObservableCollection<VideoSourceItem> Items { get; } = [VideoSourceItem.Phone];
 
@@ -28,8 +29,13 @@ public sealed partial class SourcesViewModel(AppSettings settings) : ObservableO
 
             _selected = value;
             OnPropertyChanged();
-            settings.LastSource = value.Id;
-            settings.Save();
+            if (!_automatic)
+            {
+                settings.LastSource = value.Id;
+                settings.LastSourceIsUserChoice = true;
+                settings.Save();
+            }
+
             SourceChanged?.Invoke(value);
         }
     }
@@ -37,7 +43,45 @@ public sealed partial class SourcesViewModel(AppSettings settings) : ObservableO
     public async Task LoadAsync()
     {
         await RefreshAsync();
-        SelectedItem = Items.FirstOrDefault(i => i.Id == settings.LastSource) ?? VideoSourceItem.Phone;
+        SelectAutomatically(ChooseInitialSource(Items, settings.LastSource, settings.LastSourceIsUserChoice));
+    }
+
+    /// <summary>Selects a source on the app's own initiative: it is used now but not remembered as the user's choice.</summary>
+    private void SelectAutomatically(VideoSourceItem item)
+    {
+        _automatic = true;
+        try
+        {
+            SelectedItem = item;
+        }
+        finally
+        {
+            _automatic = false;
+        }
+    }
+
+    /// <summary>
+    /// The source to start with: the one the user picked last time if it is still there, otherwise the computer's own
+    /// camera, and only when there is no camera at all the phone input.
+    /// </summary>
+    internal static VideoSourceItem ChooseInitialSource(IReadOnlyCollection<VideoSourceItem> items, string? lastSource, bool lastSourceIsUserChoice)
+    {
+        if (lastSourceIsUserChoice && items.FirstOrDefault(i => i.Id == lastSource) is { } remembered)
+            return remembered;
+
+        return PickDefaultCamera(items) ?? VideoSourceItem.Phone;
+    }
+
+    /// <summary>
+    /// The source used when nothing was remembered: the computer's own camera. The first real camera wins;
+    /// phone-linked "virtual" cameras (Windows Phone Link, for example) are only used if nothing else exists.
+    /// Returns null when there is no camera at all (the phone input is then the fallback).
+    /// </summary>
+    internal static VideoSourceItem? PickDefaultCamera(IEnumerable<VideoSourceItem> items)
+    {
+        var cameras = items.Where(i => !i.IsPhone).ToList();
+        return cameras.FirstOrDefault(c => !c.Name.Contains("virtual", StringComparison.OrdinalIgnoreCase))
+            ?? cameras.FirstOrDefault();
     }
 
     [RelayCommand]
@@ -78,7 +122,8 @@ public sealed partial class SourcesViewModel(AppSettings settings) : ObservableO
             }
             else
             {
-                SelectedItem = VideoSourceItem.Phone;
+                // The camera that was in use is gone (unplugged): fall back to the built-in one, not the phone.
+                SelectAutomatically(PickDefaultCamera(Items) ?? VideoSourceItem.Phone);
             }
         }
 

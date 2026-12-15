@@ -97,7 +97,7 @@
                     <Label Text="V" TextColor="White" FontSize="17" FontAttributes="Bold"
                            HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
-                <Label Grid.Column="1" Text="Vision" TextColor="White" FontSize="20" FontAttributes="Bold"
+                <Label Grid.Column="1" Text="Corbie" TextColor="White" FontSize="20" FontAttributes="Bold"
                        VerticalOptions="Center" />
 
                 <Border Grid.Column="2" Padding="10,6" StrokeThickness="0" VerticalOptions="Center"

@@ -4,9 +4,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
 
-    <Product>Vision</Product>
-    <Version>2.1.1</Version>
-    <Authors>Adam Osmański</Authors>
-    <Copyright>Copyright © 2026 Adam Osmański</Copyright>
+    <Product>Corbie</Product>
+    <Version>2.2.0</Version>
+    <Authors>Adam Osmański, Corbie contributors</Authors>
+    <Copyright>Copyright © 2026 Adam Osmański. Modifications Copyright © 2026 Corbie contributors.</Copyright>
   </PropertyGroup>
 </Project>

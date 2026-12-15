@@ -1,4 +1,5 @@
-﻿using System.Windows;
+using System.Windows;
+using System.Windows.Input;
 using System.Windows.Markup;
 
 using Vision.Desktop.Localization;
@@ -24,6 +25,8 @@ public partial class MainWindow : Window
         Loc.LanguageChanged += ApplyLanguage;
 
         StateChanged += (_, _) => UpdateMaximizedState();
+        // The global hotkey needs the window handle; the handle exists from SourceInitialized on.
+        SourceInitialized += (_, _) => _viewModel.AttachWindow(this);
         Loaded += (_, _) => _viewModel.Start();
         Closed += (_, _) =>
         {
@@ -50,6 +53,22 @@ public partial class MainWindow : Window
 
         MaximizeButton.Content = maximized ? "" : "";
         MaximizeButton.ToolTip = Loc.T(maximized ? "Window.Restore" : "Window.Maximize");
+    }
+
+    /// <summary>The hotkey box records the next key combination pressed in it as the new global hotkey.</summary>
+    private void OnHotkeyKeyDown(object sender, KeyEventArgs e)
+    {
+        var key = e.Key switch
+        {
+            Key.System => e.SystemKey,
+            Key.ImeProcessed => e.ImeProcessedKey,
+            Key.DeadCharProcessed => e.DeadCharProcessedKey,
+            _ => e.Key,
+        };
+
+        e.Handled = true;
+        if (key is Key.Tab or Key.Escape) { Keyboard.ClearFocus(); return; }
+        _viewModel.TeleportTriggers.CaptureHotkey(key, Keyboard.Modifiers);
     }
 
     private void OnMinimize(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);

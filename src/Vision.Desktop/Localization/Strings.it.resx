@@ -6,7 +6,6 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Avvio in corso...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teletrasporto con lo stile scelto (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Scegli uno sfondo personalizzato per usare il teletrasporto</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Impossibile modificare l'avvio automatico: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Scheda grafica (consigliato)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processore (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Ripristina immagine</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teletrasporto (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Aggiungi sfondo...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funziona con uno sfondo personalizzato. Scorciatoia: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Ispirato a {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Colore del raggio</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Progetto su GitHub</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ Offrimi un caffè</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision è gratuito. Se ti è utile, puoi sostenere il progetto.</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Sostieni il Vision originale</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie si basa sul progetto Vision di Adam Osmański. Apre la pagina di supporto del progetto originale.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Fotocamera virtuale</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>In Teams, Zoom o Discord scegli la fotocamera “DirectShow Softcam”.</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Avvia prima Vision, poi l'app per le chiamate.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Avvia prima Corbie, poi l'app per le chiamate.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Fotocamera del computer</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Una fotocamera può essere usata da una sola app alla volta – non sceglierla anche in Teams.</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Nessuna immagine? Consenti alle app desktop di accedere alla fotocamera nelle impostazioni di privacy di Windows.</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Ingrandisci</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Ripristina</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Chiudi</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>È disponibile una nuova versione di Vision: {0}.</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>È disponibile una nuova versione di Corbie: {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>Download della versione {0}… {1}%</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>La versione {0} è pronta. Verrà installata alla chiusura di Vision.</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>La versione {0} è pronta. Verrà installata alla chiusura di Corbie.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Aggiorna</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Installa ora</value></data>
   <data name="Update.Download" xml:space="preserve"><value>Scarica</value></data>

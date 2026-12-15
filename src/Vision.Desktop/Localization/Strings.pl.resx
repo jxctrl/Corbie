@@ -5,8 +5,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Uruchamianie...</value></data>
-  <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportacja wybranym stylem (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Wybierz własne tło, aby użyć teleportacji</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportacja wybranym stylem (T lub F11)</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Nie udało się zmienić autostartu: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Karta graficzna (zalecane)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Przywróć ustawienia obrazu</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportacja (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Dodaj tło...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Działa z własnym tłem. Skrót klawiszowy: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspiracja: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Kolor promienia</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHubie</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ Postaw kawę</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision jest darmowy. Jeśli Ci się przydaje, możesz wesprzeć projekt.</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Wesprzyj oryginalny Vision</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie powstał na bazie projektu Vision Adama Osmańskiego. Otwiera stronę wsparcia oryginalnego projektu.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Kamera wirtualna</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>W Teams, Zoomie lub Discordzie wybierz kamerę „DirectShow Softcam”.</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Najpierw uruchom Vision, potem aplikację do rozmów.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Najpierw uruchom Corbie, potem aplikację do rozmów.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera w komputerze</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Kamery może naraz używać tylko jedna aplikacja – nie wybieraj jej jednocześnie w Teams.</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Brak obrazu? Włącz dostęp do aparatu dla aplikacji klasycznych w ustawieniach prywatności Windows.</value></data>
@@ -96,7 +94,7 @@
   <data name="Help.PhoneWifi" xml:space="preserve"><value>Komputer i telefon muszą być w tej samej sieci Wi-Fi.</value></data>
   <data name="Help.PhonePorts" xml:space="preserve"><value>Porty: 5000 (TCP, obraz), 5001 (UDP, wykrywanie).</value></data>
   <data name="Help.Shortcuts" xml:space="preserve"><value>Skróty klawiszowe</value></data>
-  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – teleportacja</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T lub F11 – ukryj / pokaż się (okno Corbie)</value></data>
   <data name="Settings.MirrorTitle" xml:space="preserve"><value>Odbicie lustrzane po wybraniu źródła</value></data>
   <data name="Settings.MirrorCameras" xml:space="preserve"><value>Kamery w komputerze</value></data>
   <data name="Settings.MirrorPhone" xml:space="preserve"><value>Telefon</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Maksymalizuj</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Przywróć w dół</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Zamknij</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Dostępna jest nowa wersja Vision: {0}.</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Dostępna jest nowa wersja Corbie: {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>Pobieranie wersji {0}… {1}%</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Wersja {0} jest gotowa. Zainstaluje się po zamknięciu Vision.</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Wersja {0} jest gotowa. Zainstaluje się po zamknięciu Corbie.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Aktualizuj</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Zainstaluj teraz</value></data>
   <data name="Update.Download" xml:space="preserve"><value>Pobierz</value></data>
@@ -133,4 +131,75 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nie sprawdzaj aktualizacji</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aktualizacje</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="Teleport.HintReadyRoom" xml:space="preserve"><value>Teleportacja wybranym stylem (T, F11 lub {0})</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Włącz teleportację bez tła w panelu Teleportacja albo wybierz własne tło</value></data>
+  <data name="Teleport.NotReady" xml:space="preserve"><value>Teleportacja nie jest jeszcze gotowa: włącz teleportację w prawdziwym pokoju albo wybierz własne tło</value></data>
+  <data name="Room.Active" xml:space="preserve"><value>Teleportacja w prawdziwym pokoju włączona ({0}). Przed pierwszym użyciem skalibruj pusty pokój (panel Teleportacja).</value></data>
+  <data name="Seal.Tiger" xml:space="preserve"><value>Pieczęć tygrysa (złączone dłonie)</value></data>
+  <data name="Seal.OpenPalms" xml:space="preserve"><value>Dwie otwarte dłonie (eksperymentalne)</value></data>
+  <data name="Seal.Custom" xml:space="preserve"><value>Moja pieczęć</value></data>
+  <data name="Seal.TigerHint" xml:space="preserve"><value>Złącz dłonie przed kamerą z wyprostowanymi palcami wskazującymi i przytrzymaj chwilę.</value></data>
+  <data name="Seal.OpenPalmsHint" xml:space="preserve"><value>Unieś obie otwarte dłonie z rozstawionymi palcami. Eksperymentalne: nie sprawdzone jeszcze na prawdziwym nagraniu.</value></data>
+  <data name="Seal.CustomEmpty" xml:space="preserve"><value>Nie nagrano jeszcze pieczęci. Ułóż dłonie przed kamerą i naciśnij „Nagraj pieczęć”.</value></data>
+  <data name="Seal.CustomHint" xml:space="preserve"><value>Używana jest Twoja pieczęć. Naciśnij „Nagraj pieczęć”, aby ją zastąpić.</value></data>
+  <data name="Seal.HoldFormat" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Seal.RecordNeedsDetector" xml:space="preserve"><value>Najpierw włącz teleportację w prawdziwym pokoju (lub wybierz tło): detektor dłoni działa tylko, gdy teleportacja jest dostępna.</value></data>
+  <data name="Seal.Recording" xml:space="preserve"><value>Przytrzymaj pozę przed kamerą...</value></data>
+  <data name="Seal.Recorded" xml:space="preserve"><value>Pieczęć nagrana.</value></data>
+  <data name="Seal.RecordNoHand" xml:space="preserve"><value>Nie widziałem dłoni. Ułóż pozę wyraźnie przed kamerą i spróbuj ponownie.</value></data>
+  <data name="Seal.LoadFailed" xml:space="preserve"><value>Nie udało się uruchomić wykrywania dłoni: {0}</value></data>
+  <data name="Hotkey.NeedsModifier" xml:space="preserve"><value>Skrót wymaga Ctrl, Alt, Shift lub Win oraz klawisza.</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Skrót {0} nie jest aktywny: {1}. Wybierz inną kombinację.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Działa w prawdziwym pokoju (bez tła) lub z własnym tłem. Uruchom pieczęcią dłoni, klawiszem T lub globalnym skrótem.</value></data>
+  <data name="Ui.CrowsTitle" xml:space="preserve"><value>Kruki</value></data>
+  <data name="Ui.CrowCount" xml:space="preserve"><value>Liczba kruków</value></data>
+  <data name="Ui.RedFlash" xml:space="preserve"><value>Czerwony błysk na początku</value></data>
+  <data name="Ui.RealRoomTitle" xml:space="preserve"><value>Prawdziwy pokój</value></data>
+  <data name="Ui.RealRoom" xml:space="preserve"><value>Teleportacja bez tła</value></data>
+  <data name="Ui.RealRoomInfo" xml:space="preserve"><value>Corbie zastępuje Cię prawdziwym, pustym pokojem. Kamera nie widzi tego, co jest za Tobą, więc potrzebna jest jedna kalibracja: wychodzisz z kadru, a Corbie nagrywa pusty pokój przez kilka sekund. Nic nie jest zgadywane ani rozmywane; bez kalibracji efekt się nie uruchomi.</value></data>
+  <data name="Ui.SealTitle" xml:space="preserve"><value>Pieczęć dłoni</value></data>
+  <data name="Ui.SealEnabled" xml:space="preserve"><value>Uruchamiaj teleportację pieczęcią dłoni</value></data>
+  <data name="Ui.RecordSeal" xml:space="preserve"><value>Nagraj pieczęć</value></data>
+  <data name="Ui.SealSensitivity" xml:space="preserve"><value>Czułość</value></data>
+  <data name="Ui.SealStrict" xml:space="preserve"><value>mniej fałszywych uruchomień</value></data>
+  <data name="Ui.SealPermissive" xml:space="preserve"><value>łatwiej uruchomić</value></data>
+  <data name="Ui.SealHold" xml:space="preserve"><value>Czas przytrzymania</value></data>
+  <data name="Ui.HotkeyTitle" xml:space="preserve"><value>Globalny skrót</value></data>
+  <data name="Ui.HotkeyEnabled" xml:space="preserve"><value>Teleportacja skrótem, także z innych aplikacji</value></data>
+  <data name="Ui.HotkeyReset" xml:space="preserve"><value>Domyślny</value></data>
+  <data name="Ui.HotkeyCaptureHint" xml:space="preserve"><value>Kliknij tutaj i naciśnij nową kombinację klawiszy</value></data>
+  <data name="Ui.HotkeyPasteWarning" xml:space="preserve"><value>Ctrl+Shift+V to w wielu aplikacjach, także w Teams, „wklej jako zwykły tekst”. Gdy Corbie działa, ten skrót przejmuje je wszędzie: zmień go, jeśli go potrzebujesz.</value></data>
+  <data name="Help.ShortcutHotkey" xml:space="preserve"><value>Skrót globalny (panel Teleportacja) i F11 – ukryj / pokaż się, gdy na wierzchu jest inna aplikacja</value></data>
+  <data name="Calib.Title" xml:space="preserve"><value>Kalibracja pustego pokoju</value></data>
+  <data name="Calib.StepOut" xml:space="preserve"><value>Wyjdź całkowicie z kadru i nie ruszaj niczego w pokoju. Nagrywanie zacznie się samo, gdy kadr będzie pusty.</value></data>
+  <data name="Calib.HoldStill" xml:space="preserve"><value>Kadr wygląda na pusty. Pozostań poza kadrem i nie ruszaj się...</value></data>
+  <data name="Calib.Capturing" xml:space="preserve"><value>Nagrywam pusty pokój... jeszcze {0} s. Pozostań poza kadrem.</value></data>
+  <data name="Calib.SomeoneEntered" xml:space="preserve"><value>Coś poruszyło się w kadrze, więc nagranie odrzucono. Wyjdź z kadru i nie ruszaj pokoju; zacznie się od nowa samo.</value></data>
+  <data name="Calib.Building" xml:space="preserve"><value>Tworzę czysty obraz pokoju...</value></data>
+  <data name="Calib.Done" xml:space="preserve"><value>Gotowe. Pusty pokój został zapisany. Możesz wrócić przed kamerę.</value></data>
+  <data name="Calib.TimedOut" xml:space="preserve"><value>Kadr nie opustoszał w ciągu 2 minut, więc kalibrację anulowano. Spróbuj ponownie.</value></data>
+  <data name="Calib.TooDark" xml:space="preserve"><value>W pokoju jest za ciemno na użyteczny obraz. Włącz światło i skalibruj ponownie.</value></data>
+  <data name="Calib.Unstable" xml:space="preserve"><value>Obraz nie był stabilny (zmienne światło, ekran, osoba lub ciągle zmieniająca się ekspozycja). Spróbuj ponownie w nieruchomym pokoju.</value></data>
+  <data name="Calib.Failed" xml:space="preserve"><value>Kalibracja nie powiodła się. Spróbuj ponownie.</value></data>
+  <data name="Calib.Saved" xml:space="preserve"><value>Czysty pokój zapisany. Teleportacja będzie teraz zastępować Cię tym obrazem.</value></data>
+  <data name="Calib.SaveFailed" xml:space="preserve"><value>Nie udało się zapisać czystego pokoju ({0}); będzie użyty tylko w tej sesji.</value></data>
+  <data name="Calib.NeedsCamera" xml:space="preserve"><value>Najpierw uruchom kamerę: czysty pokój jest nagrywany z używanej kamery.</value></data>
+  <data name="Calib.NeedsVisible" xml:space="preserve"><value>Kalibruj, gdy jesteś widoczny: najpierw wróć (pieczęć, F11 lub przycisk Teleportacja).</value></data>
+  <data name="Teleport.NeedsPlate" xml:space="preserve"><value>Najpierw skalibruj pusty pokój (panel Teleportacja, „Kalibruj pusty pokój”). Corbie nie zgaduje ani nie rozmywa tego, co jest za Tobą.</value></data>
+  <data name="Teleport.Calibrating" xml:space="preserve"><value>Trwa nagrywanie pustego pokoju. Teleportacja jest wstrzymana do jego końca.</value></data>
+  <data name="Teleport.HintNeedsPlate" xml:space="preserve"><value>Najpierw skalibruj pusty pokój (panel Teleportacja); potem teleportuj się wybranym stylem</value></data>
+  <data name="Teleport.HiddenBanner" xml:space="preserve"><value>Ukryty. Pokaż pieczęć jeszcze raz albo naciśnij F11 / {0}, aby wrócić.</value></data>
+  <data name="Room.PlateMissing" xml:space="preserve"><value>Brak zapisanego czystego pokoju dla tej kamery. Skalibruj go raz, aby teleportacja pokazywała prawdziwy, pusty pokój.</value></data>
+  <data name="Room.PlateInfo" xml:space="preserve"><value>Czysty pokój zapisano {0} ({1} klatek).</value></data>
+  <data name="Room.PlateRotated" xml:space="preserve"><value>Zapisany czysty pokój nagrano przy innym obrocie obrazu. Skalibruj ponownie.</value></data>
+  <data name="Room.PlateMismatch" xml:space="preserve"><value>Pokój wygląda inaczej niż zapisany obraz (przesunięta kamera lub zmieniony pokój): skalibruj ponownie.</value></data>
+  <data name="Room.ActiveWithPlate" xml:space="preserve"><value>Teleportacja w prawdziwym pokoju włączona ({0}); używany jest zapisany czysty pokój.</value></data>
+  <data name="Backgrounds.RecoveryGaveUp" xml:space="preserve"><value>Przetwarzanie tła kilkakrotnie zawiodło, więc efekt jest niedostępny. Jeśli jesteś ukryty, nadal możesz wrócić (pieczęć, F11 lub przycisk Teleportacja).</value></data>
+  <data name="Hotkey.BackupFailed" xml:space="preserve"><value>Nie udało się zarejestrować F11 ({0}). Nadal działa, gdy okno Corbie jest aktywne.</value></data>
+  <data name="Ui.CalibrateRoom" xml:space="preserve"><value>Kalibruj pusty pokój</value></data>
+  <data name="Ui.CalibrateRoomHint" xml:space="preserve"><value>Nagrywa pusty pokój przez około 6 sekund, gdy wyjdziesz z kadru. Obraz jest zapisywany na tym komputerze i zastępuje Ciebie.</value></data>
+  <data name="Ui.CalibrationCancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="Ui.CalibrationOk" xml:space="preserve"><value>OK</value></data>
+  <data name="Ui.BackupHotkeyEnabled" xml:space="preserve"><value>Używaj też F11 jako skrótu zapasowego</value></data>
+  <data name="Ui.BackupHotkeyInfo" xml:space="preserve"><value>F11 działa w każdej aplikacji. Gdy Corbie działa, nie przełącza już pełnego ekranu w przeglądarce; wyłącz tu, jeśli tego potrzebujesz.</value></data>
 </root>

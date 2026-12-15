@@ -44,7 +44,22 @@ public static class Loc
         }
     }
 
-    public static string T(string key) => Resources.GetString(key, Culture) ?? key;
+    /// <summary>The name softcam.dll registers its camera under; the translated texts are written with it.</summary>
+    public const string StockVirtualCameraName = "DirectShow Softcam";
+
+    /// <summary>
+    /// The name Teams, Zoom and friends list for the virtual camera right now. The texts that tell the user which
+    /// camera to pick are written with <see cref="StockVirtualCameraName"/> and show this name instead, so they stay
+    /// true after the camera has been renamed (installer or Rename-VirtualCamera.ps1).
+    /// </summary>
+    public static string VirtualCameraName { get; set; } = StockVirtualCameraName;
+
+    public static string T(string key) => WithVirtualCameraName(Resources.GetString(key, Culture) ?? key, VirtualCameraName);
+
+    internal static string WithVirtualCameraName(string text, string name) =>
+        string.IsNullOrWhiteSpace(name) || name == StockVirtualCameraName
+            ? text
+            : text.Replace(StockVirtualCameraName, name, StringComparison.Ordinal);
 
     public static string T(string key, params object?[] args) => string.Format(Culture, T(key), args);
 

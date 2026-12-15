@@ -1,0 +1,23 @@
+# Text files are stored with LF in the repository; Windows checkouts convert them as configured (core.autocrlf).
+* text=auto
+
+*.cs      text diff=csharp
+*.md      text diff=markdown
+*.ps1     text
+*.iss     text
+*.xaml    text
+*.resx    text
+*.csproj  text
+*.slnx    text
+*.slnf    text
+*.json    text
+
+# Binary files: never touched or diffed as text
+*.onnx    binary
+*.dll     binary
+*.exe     binary
+*.pdb     binary
+*.png     binary
+*.jpg     binary
+*.ico     binary
+*.apk     binary

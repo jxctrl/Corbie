@@ -6,6 +6,7 @@ using Windows.Media.Capture;
 using Windows.Media.Capture.Frames;
 using Windows.Media.MediaProperties;
 using Vision.Desktop.Localization;
+using Vision.Desktop.VirtualCam;
 
 namespace Vision.Desktop.Sources;
 
@@ -30,7 +31,7 @@ public sealed class LocalCamera : IAsyncDisposable
         var groups = await MediaFrameSourceGroup.FindAllAsync();
         return groups
             .Where(g => g.SourceInfos.Any(i => i.SourceKind == MediaFrameSourceKind.Color))
-            .Where(g => !g.DisplayName.Contains("Softcam", StringComparison.OrdinalIgnoreCase))
+            .Where(g => !SoftcamCamera.IsOwnDevice(g.DisplayName))
             .Select(g => new CameraInfo(g.Id, g.DisplayName))
             .ToList();
     }

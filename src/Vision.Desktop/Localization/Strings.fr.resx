@@ -6,7 +6,6 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Démarrage...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Téléportation avec le style choisi (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Choisissez un arrière-plan personnalisé pour utiliser la téléportation</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Impossible de modifier le démarrage automatique : {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Carte graphique (recommandé)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processeur (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Réinitialiser l'image</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Téléportation (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Ajouter un arrière-plan...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Fonctionne avec un arrière-plan personnalisé. Raccourci : T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspiré de {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Couleur du rayon</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projet sur GitHub</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ Offrez-moi un café</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision est gratuit. S'il vous est utile, vous pouvez soutenir le projet.</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Soutenir le Vision original</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie est basé sur le projet Vision d'Adam Osmański. Ouvre la page de soutien du projet d'origine.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Caméra virtuelle</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>Dans Teams, Zoom ou Discord, choisissez la caméra « DirectShow Softcam ».</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Lancez d'abord Vision, puis votre application d'appel.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Lancez d'abord Corbie, puis votre application d'appel.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Caméra de l'ordinateur</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Une caméra ne peut être utilisée que par une seule application à la fois – ne la sélectionnez pas aussi dans Teams.</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Pas d'image ? Autorisez les applications de bureau à accéder à la caméra dans les paramètres de confidentialité de Windows.</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Agrandir</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Niveau inférieur</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Fermer</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Une nouvelle version de Vision est disponible : {0}.</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Une nouvelle version de Corbie est disponible : {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>Téléchargement de la version {0}… {1} %</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>La version {0} est prête. Elle sera installée à la fermeture de Vision.</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>La version {0} est prête. Elle sera installée à la fermeture de Corbie.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Mettre à jour</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Installer maintenant</value></data>
   <data name="Update.Download" xml:space="preserve"><value>Télécharger</value></data>

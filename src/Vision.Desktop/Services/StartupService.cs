@@ -5,7 +5,7 @@ namespace Vision.Desktop.Services;
 public static class StartupService
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string ValueName = "Vision";
+    private const string ValueName = "Corbie";
 
     private static string Command => $"\"{Environment.ProcessPath}\"";
 

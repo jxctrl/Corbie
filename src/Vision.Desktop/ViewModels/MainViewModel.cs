@@ -1,4 +1,6 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
+using System.Media;
+using System.Net.Sockets;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
@@ -8,6 +10,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Vision.Desktop.Effects.Teleport;
 using Vision.Desktop.Localization;
 using Vision.Desktop.Networking;
 using Vision.Desktop.Services;
@@ -21,11 +24,17 @@ namespace Vision.Desktop.ViewModels;
 
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
-    private readonly FrameReceiver _receiver = new(Ports.Frames);
-    private readonly DiscoveryResponder _discovery = new(Ports.Frames);
+    // The phone input (a TCP listener on every interface plus a UDP discovery responder) only exists while the
+    // Phone source is selected. A webcam-only session opens no network port, so it also never triggers the
+    // Windows Firewall prompt.
+    private FrameReceiver? _receiver;
+    private DiscoveryResponder? _discovery;
     private readonly FramePipeline _pipeline = new();
     private readonly Dispatcher _dispatcher = Application.Current.Dispatcher;
     private readonly DispatcherTimer _statsTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private readonly DispatcherTimer _noticeTimer = new() { Interval = TimeSpan.FromSeconds(7) };
+    private readonly TeleportController _teleportController;
+    private string? _notice;
 
     private readonly WriteableBitmap _previewBitmap = new(OutputFormat.Width, OutputFormat.Height, 96, 96, PixelFormats.Bgr24, null);
     private readonly byte[] _previewBuffer = new byte[OutputFormat.BufferSize];
@@ -38,6 +47,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly AppSettings _settings = AppSettings.Load();
     private readonly SemaphoreSlim _switchLock = new(1, 1);
     private LocalCamera? _camera;
+    private int _cameraSize;
+    private int _outputCount;
+    private long _replacedBefore;
     private volatile VideoSourceItem _source = VideoSourceItem.Phone;
     private string _phoneStatus = string.Empty;
     private volatile bool _outputEnabled;
@@ -50,6 +62,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public BackgroundsViewModel Backgrounds { get; }
 
     public TeleportStylesViewModel TeleportStyles { get; }
+
+    public TeleportTriggersViewModel TeleportTriggers { get; }
 
     public UpdatesViewModel Updates { get; }
 
@@ -67,46 +81,47 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Backgrounds = new BackgroundsViewModel(_pipeline, _settings, new FilePickerService());
         Backgrounds.StatusChanged += s => _dispatcher.BeginInvoke(() => Status = s);
 
+        // One gate for every trigger (seal, hotkeys, T / F11 in the window, the button): see TeleportController.
+        _teleportController = new TeleportController(_pipeline.Teleport, () => new TeleportReadiness(
+            CompositorReady: Backgrounds.IsTeleportReady,
+            PlateAvailable: Backgrounds.HasCustomBackground || Backgrounds.PlateUsable,
+            Calibrating: Backgrounds.IsCalibrating));
+        _pipeline.Teleport.StateChanged += OnTeleportStateChanged;
+        _noticeTimer.Tick += (_, _) =>
+        {
+            _noticeTimer.Stop();
+            _notice = null;
+            UpdatePreviewNotice();
+        };
+
         TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings);
+        TeleportTriggers = new TeleportTriggersViewModel(_settings, _pipeline, Backgrounds, _dispatcher);
+        TeleportTriggers.TriggerRequested += source => _dispatcher.BeginInvoke(() => StartTeleport(source));
         Updates = new UpdatesViewModel(_settings);
         Backgrounds.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(BackgroundsViewModel.IsActive))
+            if (e.PropertyName is nameof(BackgroundsViewModel.IsTeleportReady) or nameof(BackgroundsViewModel.PlateUsable))
             {
-                TeleportCommand.NotifyCanExecuteChanged();
-                OnPropertyChanged(nameof(TeleportHint));
+                _dispatcher.BeginInvoke(() =>
+                {
+                    TeleportCommand.NotifyCanExecuteChanged();
+                    OnPropertyChanged(nameof(TeleportHint));
+                });
             }
         };
 
         _pipeline.StageFailed += message => _dispatcher.BeginInvoke(() =>
         {
-            Backgrounds.Reset();
+            // The compositor is rebuilt; the teleport state and the room plate are left alone.
+            Backgrounds.Recover();
             Status = message;
-        });
-        _receiver.FrameReceived += OnFrameReceived;
-        _receiver.Connected += () =>
-        {
-            _phoneConnected = true;
-            NotifySourceState();
-        };
-        _receiver.Disconnected += () =>
-        {
-            _phoneConnected = false;
-            NotifySourceState();
-            if (_source.IsPhone)
-                ClearOutput();
-        };
-        _receiver.StatusChanged += s => _dispatcher.BeginInvoke(() =>
-        {
-            _phoneStatus = s;
-            if (_source.IsPhone)
-                Status = s;
         });
         _pipeline.FrameReady += OnFrameComposed;
         _statsTimer.Tick += (_, _) =>
         {
             UpdateStats();
             UpdateVirtualCameraUsage();
+            Backgrounds.RefreshStatus();
         };
         Loc.LanguageChanged += OnLanguageChanged;
     }
@@ -119,6 +134,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     public partial string Stats { get; set; }
+
+    /// <summary>A line over the preview (never in the video): the person is hidden and how to come back, or why a trigger was refused.</summary>
+    [ObservableProperty]
+    public partial string PreviewNotice { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial string VirtualCameraStatus { get; set; }
@@ -150,9 +169,18 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public bool IsHelpPanel => ActivePanel == "Help";
     public bool IsSettingsPanel => ActivePanel == "Settings";
 
-    public string TeleportHint => CanTeleport()
-        ? Loc.T("Teleport.HintReady")
-        : Loc.T("Teleport.HintNeedsBackground");
+    public string TeleportHint
+    {
+        get
+        {
+            if (!CanTeleport())
+                return Loc.T("Teleport.HintNeedsBackground");
+            bool needsPlate = !Backgrounds.HasCustomBackground && !_pipeline.Teleport.IsHiddenOrHiding && !Backgrounds.PlateUsable;
+            return needsPlate
+                ? Loc.T("Teleport.HintNeedsPlate")
+                : Loc.T(Backgrounds.HasCustomBackground ? "Teleport.HintReady" : "Teleport.HintReadyRoom", TeleportTriggers.HotkeyText);
+        }
+    }
 
     public bool MirrorCameras
     {
@@ -261,7 +289,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    public string AppVersion { get; } = "Vision " + (Assembly.GetEntryAssembly()?
+    public string AppVersion { get; } = "Corbie " + (Assembly.GetEntryAssembly()?
         .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? string.Empty);
 
     public void Start()
@@ -273,13 +301,66 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
 
         StartVirtualCamera();
-        _receiver.Start();
-        _discovery.Start();
         _statsTimer.Start();
         Backgrounds.Load();
         TeleportStyles.Load();
         _ = Sources.LoadAsync();
         Updates.Start();
+    }
+
+    /// <summary>Opens the phone input (idempotent). Failure to bind a port is reported, not fatal.</summary>
+    private void StartPhoneInput()
+    {
+        if (_receiver is not null) return;
+
+        var receiver = new FrameReceiver(Ports.Frames);
+        receiver.FrameReceived += OnFrameReceived;
+        receiver.Connected += () =>
+        {
+            _phoneConnected = true;
+            NotifySourceState();
+        };
+        receiver.Disconnected += () =>
+        {
+            _phoneConnected = false;
+            NotifySourceState();
+            if (_source.IsPhone)
+                ClearOutput();
+        };
+        receiver.StatusChanged += s => _dispatcher.BeginInvoke(() =>
+        {
+            _phoneStatus = s;
+            if (_source.IsPhone)
+                Status = s;
+        });
+
+        DiscoveryResponder? discovery = null;
+        try
+        {
+            discovery = new DiscoveryResponder(Ports.Frames);
+            receiver.Start();
+            discovery.Start();
+        }
+        catch (SocketException ex)
+        {
+            discovery?.Dispose();
+            receiver.Dispose();
+            Status = Loc.T("Phone.Error", ex.Message);
+            return;
+        }
+
+        _receiver = receiver;
+        _discovery = discovery;
+    }
+
+    private void StopPhoneInput()
+    {
+        _phoneConnected = false;
+        _phoneStatus = string.Empty;
+        var receiver = Interlocked.Exchange(ref _receiver, null);
+        var discovery = Interlocked.Exchange(ref _discovery, null);
+        receiver?.Dispose();
+        discovery?.Dispose();
     }
 
     [RelayCommand]
@@ -303,7 +384,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     [RelayCommand]
     private void OpenRepository() =>
-        Process.Start(new ProcessStartInfo("https://github.com/adamosmanski/Vision") { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(AppLinks.RepositoryUrl) { UseShellExecute = true });
 
     [RelayCommand]
     private void OpenSupport() =>
@@ -313,6 +394,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void StartVirtualCamera()
     {
+        Loc.VirtualCameraName = SoftcamCamera.RegisteredName();
         try
         {
             _virtualCamera = new SoftcamCamera();
@@ -334,6 +416,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         VirtualCameraStatus = _virtualCameraText();
         OnPropertyChanged(nameof(TeleportHint));
+        Backgrounds.RefreshTexts();
+        UpdatePreviewNotice();
 
         if (_source.IsPhone)
             Status = string.IsNullOrEmpty(_phoneStatus) ? Loc.T("Phone.Waiting") : _phoneStatus;
@@ -342,28 +426,75 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand(CanExecute = nameof(CanTeleport))]
-    private void Teleport() => _pipeline.Teleport.Toggle();
+    private void Teleport() => StartTeleport(TeleportTriggersViewModel.TriggerSource.Window);
 
-    private bool CanTeleport() => Backgrounds.IsActive;
+    /// <summary>
+    /// The effect can run: a custom background is active, or real-room mode is on and the model is loaded. A hidden
+    /// person can always ask to come back, even while the compositor is being rebuilt.
+    /// </summary>
+    private bool CanTeleport() => Backgrounds.IsTeleportReady || _pipeline.Teleport.IsHiddenOrHiding;
 
-    // TODO [DO ROZWOJU] Teleportacja bez własnego tła (niewidzialność) – wyłączona; teleport działa tylko z własnym tłem.
-    // [RelayCommand]
-    // private async Task TeleportAsync()
-    // {
-    //     if (!await Backgrounds.EnsureTeleportReadyAsync()) return;
-    //
-    //     // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
-    //     // if (Backgrounds.SelectedItem is not { IsNone: false } && !Backgrounds.HasCleanPlate)
-    //     //     Status = "Wskazówka: najpierw „Zapamiętaj tło” (Z) – wtedy znikniesz bez śladu";
-    //
-    //     _pipeline.Teleport.Toggle();
-    // }
+    /// <summary>
+    /// Single entry point for every trigger (hand seal, hotkeys, T / F11 in the window, button). The controller
+    /// decides - and says why when it refuses (no calibrated room yet, calibration running, not ready): a refusal is
+    /// shown and heard, never silent, and never replaced by a blurred guess.
+    /// </summary>
+    private void StartTeleport(TeleportTriggersViewModel.TriggerSource source)
+    {
+        var outcome = _teleportController.Request(source.ToString());
+        TriggerLog.Write("teleport", $"{outcome};source={source};state={_pipeline.Teleport.Current}");
+
+        string? refusal = outcome switch
+        {
+            TeleportOutcome.NoPlate => "Teleport.NeedsPlate",
+            TeleportOutcome.Calibrating => "Teleport.Calibrating",
+            TeleportOutcome.NotReady => "Teleport.NotReady",
+            _ => null,
+        };
+        if (refusal is null) return;
+
+        string text = Loc.T(refusal);
+        Status = text;
+        ShowNotice(text);
+        SystemSounds.Beep.Play();
+    }
+
+    private void OnTeleportStateChanged(TeleportEffect.State from, TeleportEffect.State to, string reason)
+    {
+        TriggerLog.Write("state", $"{from}->{to};{reason}");
+        _dispatcher.BeginInvoke(() =>
+        {
+            UpdatePreviewNotice();
+            TeleportCommand.NotifyCanExecuteChanged();
+            OnPropertyChanged(nameof(TeleportHint));
+        });
+    }
+
+    private void ShowNotice(string text)
+    {
+        _notice = text;
+        UpdatePreviewNotice();
+        _noticeTimer.Stop();
+        _noticeTimer.Start();
+    }
+
+    private void UpdatePreviewNotice() => PreviewNotice = !string.IsNullOrEmpty(_notice)
+        ? _notice
+        : _pipeline.Teleport.Current == TeleportEffect.State.Gone
+            ? Loc.T("Teleport.HiddenBanner", TeleportTriggers.HotkeyText)
+            : string.Empty;
+
+    /// <summary>Gives the hotkey service the window handle. Call from the window's SourceInitialized.</summary>
+    public void AttachWindow(Window window) => TeleportTriggers.AttachWindow(window);
+
     private async Task SwitchSourceAsync(VideoSourceItem item)
     {
         await _switchLock.WaitAsync();
         try
         {
             _source = item;
+            TriggerLog.Write("source", $"selected;phone={item.IsPhone};name={item.Name}");
+            Backgrounds.SetSource(item.Id);   // the clean room plate belongs to one camera
             await StopCameraAsync();
             NotifySourceState();
             ClearOutput();
@@ -372,10 +503,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
             if (item.IsPhone)
             {
-                Status = string.IsNullOrEmpty(_phoneStatus) ? Loc.T("Phone.Waiting") : _phoneStatus;
+                StartPhoneInput();
+                if (_receiver is not null)
+                    Status = string.IsNullOrEmpty(_phoneStatus) ? Loc.T("Phone.Waiting") : _phoneStatus;
                 return;
             }
 
+            StopPhoneInput();
             Status = Loc.T("Camera.Starting", item.Name);
             var camera = new LocalCamera();
             camera.FrameArrived += OnCameraFrame;
@@ -390,6 +524,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             try
             {
                 await camera.StartAsync(item.Id);
+                TriggerLog.Write("source", $"camera-started;name={item.Name}");
                 _camera = camera;
                 _cameraRunning = true;
                 NotifySourceState();
@@ -420,6 +555,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnCameraFrame(byte[] bgra, int width, int height)
     {
+        _cameraSize = (width << 16) | height;
         _outputEnabled = true;
         Interlocked.Increment(ref _frameCount);
         _pipeline.SubmitRaw(bgra, width, height);
@@ -439,6 +575,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (!_outputEnabled) return;
 
+        Interlocked.Increment(ref _outputCount);
         _virtualCamera?.Send(frame);
 
         if (Interlocked.Exchange(ref _previewPending, 1) == 1) return;
@@ -492,23 +629,35 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private void UpdateStats()
     {
         var frames = Interlocked.Exchange(ref _frameCount, 0);
+        var output = Interlocked.Exchange(ref _outputCount, 0);
         var bytes = Interlocked.Exchange(ref _byteCount, 0); 
-        var bandwidth = _source.IsPhone ? $" · {bytes * 8 / 1_000_000.0:F1} Mb/s" : string.Empty;
+        var size = Volatile.Read(ref _cameraSize);
+        var bandwidth = _source.IsPhone
+            ? $" · {bytes * 8 / 1_000_000.0:F1} Mb/s"
+            : size == 0 ? string.Empty : $" · camera {size >> 16}×{size & 0xFFFF} → output {output}";
         Stats = Loc.T("Stats.Format", frames, bandwidth, _pipeline.ProcessingMs, _pipeline.MattingMs);
+
+        var replaced = _pipeline.ReplacedFrames;
+        var leak = Backgrounds.PlateLeak;
+        TriggerLog.Write("perf", FormattableString.Invariant(
+            $"in={frames};out={output};replaced={replaced - _replacedBefore};proc={_pipeline.ProcessingMs:F1};matting={_pipeline.MattingMs:F1};state={_pipeline.Teleport.Current};plate={(Backgrounds.PlateUsable ? 1 : 0)};mismatch={Backgrounds.PlateMismatch:F3};leak={leak.Mean:F2}/{leak.Max:F1}"));
+        _replacedBefore = replaced;
     }
 
     public void Dispose()
     {
         _statsTimer.Stop();
+        _noticeTimer.Stop();
+        _pipeline.Teleport.StateChanged -= OnTeleportStateChanged;
         Loc.LanguageChanged -= OnLanguageChanged;
         if (_camera is { } camera)
         {
             camera.FrameArrived -= OnCameraFrame;
             Task.Run(() => camera.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(2));
         }
-        _receiver.Dispose();
-        _discovery.Dispose();
+        StopPhoneInput();
         _virtualCamera?.Dispose();
+        TeleportTriggers.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();
         Updates.InstallOnExit();

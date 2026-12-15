@@ -1,4 +1,4 @@
-﻿using System.Windows.Media;
+using System.Windows.Media;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -43,6 +43,8 @@ public sealed class TeleportColorItem(BeamColor color, Brush brush) : LocalizedT
 
 public sealed partial class TeleportStylesViewModel(TeleportEffect teleport, AppSettings settings) : ObservableObject
 {
+    private const string DefaultStyleId = "crows";
+
     private readonly LightBeamTeleportStyle? _beam = teleport.Styles.OfType<LightBeamTeleportStyle>().FirstOrDefault();
 
     public IReadOnlyList<TeleportStyleItem> Items { get; } =
@@ -58,10 +60,18 @@ public sealed partial class TeleportStylesViewModel(TeleportEffect teleport, App
         {
             if (!SetProperty(ref field, value) || value is null) return;
 
-            teleport.Style = teleport.Styles.First(s => s.Id == value.Id);
+            var style = teleport.Styles.First(s => s.Id == value.Id);
+            teleport.Style = style;
             settings.TeleportStyle = value.Id;
             settings.Save();
             OnPropertyChanged(nameof(HasColors));
+            OnPropertyChanged(nameof(HasCrowOptions));
+            // Load the style's GPU resources now, off the video thread, so the first teleport does not stall.
+            _ = Task.Run(() =>
+            {
+                try { style.Prepare(); }
+                catch (Exception ex) when (ex is not OutOfMemoryException) { /* the style falls back to its CPU path */ }
+            });
         }
     }
 
@@ -81,9 +91,14 @@ public sealed partial class TeleportStylesViewModel(TeleportEffect teleport, App
 
     public bool HasColors => _beam is not null && SelectedItem?.Id == _beam.Id;
 
+    public bool HasCrowOptions => SelectedItem?.Id == "crows";
+
     public void Load()
     {
-        SelectedItem = Items.FirstOrDefault(i => i.Id == settings.TeleportStyle) ?? Items[0];
+        // First run: the crow substitution, not whichever style happens to be listed first.
+        SelectedItem = Items.FirstOrDefault(i => i.Id == settings.TeleportStyle)
+            ?? Items.FirstOrDefault(i => i.Id == DefaultStyleId)
+            ?? Items[0];
         SelectedColor = Colors.FirstOrDefault(c => c.Color.Id == settings.TeleportColor) ?? Colors[0];
     }
 

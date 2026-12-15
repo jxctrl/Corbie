@@ -6,7 +6,6 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>起動しています...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>選択したスタイルでテレポート (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>テレポートを使うにはカスタム背景を選択してください</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>自動起動を変更できませんでした: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>グラフィックカード (推奨)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>プロセッサ (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>映像をリセット</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>テレポート (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>背景を追加...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>カスタム背景で動作します。ショートカット: T</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>元ネタ: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光の色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub のプロジェクト</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ コーヒーをおごる</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision は無料です。役に立ったら、プロジェクトを応援してください。</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ 元の Vision を応援する</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie は Adam Osmański 氏の Vision プロジェクトをもとにしています。元のプロジェクトの支援ページを開きます。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>仮想カメラ</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams、Zoom、Discord で「DirectShow Softcam」カメラを選択してください。</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>先に Vision を起動し、その後で通話アプリを起動してください。</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>先に Corbie を起動し、その後で通話アプリを起動してください。</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>コンピューターのカメラ</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>カメラは一度に 1 つのアプリしか使用できません – Teams では選択しないでください。</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>映像が出ない場合は、Windows のプライバシー設定でデスクトップアプリのカメラへのアクセスを許可してください。</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>最大化</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>元に戻す</value></data>
   <data name="Window.Close" xml:space="preserve"><value>閉じる</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Vision の新しいバージョンがあります: {0}</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Corbie の新しいバージョンがあります: {0}</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>バージョン {0} をダウンロードしています… {1}%</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>バージョン {0} の準備ができました。Vision を閉じるとインストールされます。</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>バージョン {0} の準備ができました。Corbie を閉じるとインストールされます。</value></data>
   <data name="Update.Install" xml:space="preserve"><value>更新</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>今すぐインストール</value></data>
   <data name="Update.Download" xml:space="preserve"><value>ダウンロード</value></data>

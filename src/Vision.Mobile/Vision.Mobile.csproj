@@ -10,7 +10,7 @@
 
     <MauiXamlInflator>SourceGen</MauiXamlInflator>
 
-    <ApplicationTitle>Vision</ApplicationTitle>
+    <ApplicationTitle>Corbie</ApplicationTitle>
     <ApplicationId>com.adamosmanski.vision</ApplicationId>
     <ApplicationDisplayVersion>2.0.0</ApplicationDisplayVersion>
     <ApplicationVersion>2</ApplicationVersion>

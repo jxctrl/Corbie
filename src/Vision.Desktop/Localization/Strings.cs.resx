@@ -6,7 +6,6 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Spouštění...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleport ve zvoleném stylu (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Pro teleport zvolte vlastní pozadí</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Automatické spuštění nelze změnit: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Grafická karta (doporučeno)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Obnovit obraz</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleport (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Přidat pozadí...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastním pozadím. Zkratka: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirováno: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Barva paprsku</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHubu</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ Kup mi kávu</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision je zdarma. Pokud vám pomáhá, můžete projekt podpořit.</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Podpořit původní Vision</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie vychází z projektu Vision Adama Osmańského. Otevře stránku podpory původního projektu.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuální kamera</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>V Teams, Zoomu nebo Discordu zvolte kameru „DirectShow Softcam“.</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Nejdříve spusťte Vision, potom aplikaci pro hovory.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Nejdříve spusťte Corbie, potom aplikaci pro hovory.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera počítače</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Kameru může najednou používat jen jedna aplikace – nevybírejte ji zároveň v Teams.</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Žádný obraz? V nastavení ochrany osobních údajů ve Windows povolte desktopovým aplikacím přístup ke kameře.</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Maximalizovat</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Obnovit z maximalizace</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Zavřít</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Je k dispozici nová verze Vision: {0}.</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Je k dispozici nová verze Corbie: {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>Stahování verze {0}… {1} %</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Verze {0} je připravena. Nainstaluje se po zavření Vision.</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Verze {0} je připravena. Nainstaluje se po zavření Corbie.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Aktualizovat</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Nainstalovat nyní</value></data>
   <data name="Update.Download" xml:space="preserve"><value>Stáhnout</value></data>

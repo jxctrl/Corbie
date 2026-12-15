@@ -1,5 +1,51 @@
 # Changelog
 
+All notable changes to **Corbie**. Corbie is a fork of [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański. The entries from 2.1.1 downwards describe the original project and use its name, *Vision*; they are kept as they were.
+
+## 2.2.0 - experimental preview (first Corbie release)
+
+This is a **preview**, not a stable release. The new clean-plate background replacement has not yet been checked in a real room, and Microsoft Teams, Zoom, Telegram Desktop, Discord and Google Meet have not been tested. See the *What has been tested* table in the [README](README.md).
+
+### Corbie: the fork
+
+- **New name and identity.** The program is *Corbie* (`Corbie.exe`), with its own settings and room pictures in `%AppData%\Corbie`, its own installer identity, firewall rule names and Run-key entry, so it installs **next to** Vision instead of replacing it. Code namespaces and project folders keep the `Vision.*` names to keep merging from the original project easy. The virtual camera keeps the name **Vision Virtual Camera** (it belongs to the shared driver registration).
+- **Updates come from this repository.** The update check reads this repository's releases (not the original project's), skips drafts and pre-releases, and new installations default to *Notify me only*.
+- **Shared virtual camera driver.** Corbie and Vision use the same Softcam registration, so they must not run at the same time. The Corbie uninstaller leaves the driver registered if Vision is still installed.
+- **New application icon.** The icon inherited from Vision closely resembles the Windows 11 Camera app icon, and its license could not be verified, so Corbie ships an original one instead: a crow from its own procedural model in front of a pale moon (`tools\Vision.EffectLab --icon`). The Android companion app uses the same picture.
+- Licensing and attribution: GPL-3.0, original copyright notices kept, third-party notices in English (`THIRD-PARTY-NOTICES.md`; the Polish original is `THIRD-PARTY-NOTICES.pl.md`), plus `SECURITY.md` and `CONTRIBUTING.md`.
+
+### Added
+
+- **Clean-plate room calibration.** The body is *replaced* by the real room instead of being learned around: **Calibrate empty room** (Teleport panel) asks you to leave the frame, waits until the picture is empty and still, records about 6 seconds of the empty room, builds a per-pixel median plate, stores it in `%AppData%\Corbie\RoomPlates` (one per camera) and uses it to replace the complete person region - body, hair, hands and the shadow or skin-coloured edge pixels around them - with matched sensor noise and a feather only at the outer edge. Lighting changes are followed by a gain/offset fitted far from the person plus a smooth correction around it; the stored plate is never modified by live frames. Without a plate the vanish is refused with an explanation instead of falling back to a blurred silhouette. The old "learn the room while you move" memory (which left a body-shaped smudge) is removed.
+- **Hidden stays hidden.** A persistent two-state system: after the crows fly away Corbie keeps sending the empty room until a deliberate seal, **F11**, **T**, the hotkey or the Teleport button brings you back (the crows return and rebuild you). There are no timers: a person or hand being detected, a lost seal, a new camera frame, the animation ending, a segmentation/GPU failure or a compositor rebuild cannot restore the camera image. The seal detector runs while hidden; a held seal causes exactly one transition (release detection, hold time, debounce, cooldown); input during the animation is ignored. Covered by automated tests with a fake clock (60+ s hidden, clock jumps, detector flicker, a seal held for 30 s, seal and hotkey at the same moment).
+- **3D crow swarm for Karasu Bunshin.** The person darkens into ink and bursts into hundreds of animated 3D crows (instanced GPU rendering with wing flapping, motion blur and two levels of detail) that swirl in front of and behind the body, then scatter and reveal the room; the reappearance is the exact reverse. Crow count and the red flash are adjustable. If no Direct3D 11 device is available, the original 2D sprite version of the effect is used.
+- **Hand seal.** Start the teleport (and bring yourself back) by holding a hand seal in front of the camera: tiger seal by default, an experimental two-palms seal, or one you record yourself. Detection runs locally on the CPU (MediaPipe hand models through ONNX Runtime) with a hold time, a short grace period, a cooldown and a release requirement, and shows its progress indicator in the preview only (never in the video sent to other applications).
+- **Global hotkey and F11 backup.** A configurable system-wide hotkey (default **Ctrl+Shift+V**) plus a fixed second global hotkey, **F11** (a checkbox in the Teleport panel turns it off), both next to **T** in the window. Registration failures are shown in the panel. Ctrl+Shift+V is "paste as plain text" in many applications, and F11 is full screen in browsers; change or disable them if you need those shortcuts.
+- **Windows installer.** `tools\Build-Installer.ps1` publishes a self-contained win-x64 Release build and compiles `installer\corbie.iss` into `Corbie-Setup-<version>.exe` (+ SHA-256 file): Start menu and desktop shortcuts, a Start menu uninstall entry, the Microsoft Visual C++ runtime installed only if the PC lacks a recent one, administrator rights only for registering the virtual camera, firewall rules for the optional phone source on private networks, and an uninstaller that unregisters the virtual camera (unless Vision still needs it) and offers to delete your settings and room pictures. The installer is not code-signed.
+- **`Vision.Windows.slnf`**, a solution filter that builds the Windows app, tools and tests without the Android workloads.
+- **Diagnostics.** `CORBIE_TRIGGER_LOG=1` writes `trigger-log.csv` (triggers, seal detector state, frame counters; no images) and `CORBIE_DATA_DIR` selects another data folder.
+- **Unit tests** (146 desktop, 11 protocol) with synthetic data only, and an offline *EffectLab* tool: `--conceal plate` renders the calibrated-plate concealment from a video's empty-room frames and reports the leak next to the former person region.
+
+### Changed
+
+- **Better person matting.** Background removal runs at full 1280x720 on the high-performance GPU (DirectML) with motion-adaptive temporal smoothing; the models are warmed up before first use so the first teleport does not stall the video. On the CPU it runs at 640x360.
+- **Built-in webcam is the default source.** The laptop's own camera is opened on first start and whenever the remembered source is not one you picked yourself (previously it could silently fall back to the phone, or to a phone-link camera remembered from an earlier run). A source you choose is still remembered. Karasu Bunshin is the default effect on first run.
+- **Steady 30 fps.** Camera frames reach one processing thread through a "newest frame wins" mailbox instead of being dropped while a frame is in flight, which had halved the output rate (about 20 fps idle, 12-15 fps during the effect, on the 1280x720 webcam). The status bar shows the camera size and the frames delivered to the virtual camera. During the effect the person matte is refreshed at about 15 Hz.
+- **Slow cameras.** A webcam that lowers its own frame rate in a dim room (10 fps measured) no longer makes the crows stutter: while the effect runs, the last camera frame is run through the effect again at the output rate (the person matte is reused), so the flock keeps moving (about 25 fps measured at the virtual camera with a 10 fps camera). Outside the transitions the output still follows the camera, so in dim light it is the camera's own 10 fps.
+- **Phone input on demand.** The TCP listener (port 5000) and the discovery responder (UDP 5001) are opened only while *Phone (Wi-Fi)* is the selected source; a webcam-only session opens no network port.
+- **Virtual camera name.** The installer renames the virtual camera from "DirectShow Softcam" to "Vision Virtual Camera"; `tools\Rename-VirtualCamera.ps1` does the same for source builds (needs administrator rights). The app never offers its own virtual camera as an input (it would feed back).
+
+### Removed
+
+- The old "learned room" concealment (`LearnedBackgroundConcealment`, `CleanPlateConcealment`), replaced by the calibrated plate.
+
+### Not verified yet
+
+- The clean-plate replacement in a real room (it passed synthetic tests and an offline test on a recorded clip).
+- Live hand-seal transitions with the final build, the F11 toggle end to end, and a hidden period longer than a minute with a real camera.
+- The installer's administrator steps on a clean machine.
+- Microsoft Teams, Zoom, Telegram Desktop, Discord, Google Meet.
+
 ## 2.1.1
 
 - **Automatic updates** - the desktop app checks GitHub for a new version, downloads it in the background and installs it when you close Vision (or right away with "Install now"). The installer is verified (size and SHA-256) before running.

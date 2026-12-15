@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Niepołączony</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Szukam komputera...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Nie znaleziono komputera. Sprawdź, czy Vision działa na PC i czy oba urządzenia są w tej samej sieci Wi-Fi.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Nie znaleziono komputera. Sprawdź, czy Corbie działa na PC i czy oba urządzenia są w tej samej sieci Wi-Fi.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>Łączę z {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>Połączono z {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Brak zgody na użycie kamery</value></data>
@@ -25,7 +25,7 @@
   <data name="Label_Language" xml:space="preserve"><value>Język</value></data>
   <data name="Language_Auto" xml:space="preserve"><value>Automatycznie (system)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Jak połączyć</value></data>
-  <data name="Help_Step1" xml:space="preserve"><value>Uruchom Vision na komputerze.</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Uruchom Corbie na komputerze.</value></data>
   <data name="Help_Step2" xml:space="preserve"><value>Telefon i komputer muszą być w tej samej sieci Wi-Fi.</value></data>
   <data name="Help_Step3" xml:space="preserve"><value>Stuknij „Połącz z komputerem”, a w Teams lub Zoom wybierz kamerę „DirectShow Softcam”.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Zamknij</value></data>

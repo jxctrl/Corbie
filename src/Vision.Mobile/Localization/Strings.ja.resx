@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>未接続</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>コンピューターを検索中...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>コンピューターが見つかりません。PC で Vision が起動していて、両方のデバイスが同じ Wi-Fi に接続されているか確認してください。</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>コンピューターが見つかりません。PC で Corbie が起動していて、両方のデバイスが同じ Wi-Fi に接続されているか確認してください。</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>{0} に接続中...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>{0} に接続しました</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>カメラの使用が許可されていません</value></data>
@@ -25,7 +25,7 @@
   <data name="Label_Language" xml:space="preserve"><value>言語</value></data>
   <data name="Language_Auto" xml:space="preserve"><value>自動 (システム)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>接続方法</value></data>
-  <data name="Help_Step1" xml:space="preserve"><value>コンピューターで Vision を起動します。</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>コンピューターで Corbie を起動します。</value></data>
   <data name="Help_Step2" xml:space="preserve"><value>スマートフォンとコンピューターを同じ Wi-Fi に接続してください。</value></data>
   <data name="Help_Step3" xml:space="preserve"><value>「コンピューターに接続」をタップし、Teams や Zoom で「DirectShow Softcam」カメラを選択します。</value></data>
   <data name="Button_Close" xml:space="preserve"><value>閉じる</value></data>

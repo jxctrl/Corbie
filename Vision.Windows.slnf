@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "Vision.slnx",
+    "projects": [
+      "src\\Vision.Desktop\\Vision.Desktop.csproj",
+      "src\\Vision.Protocol\\Vision.Protocol.csproj",
+      "tests\\Vision.Desktop.Tests\\Vision.Desktop.Tests.csproj",
+      "tests\\Vision.Protocol.Tests\\Vision.Protocol.Tests.csproj",
+      "tools\\Vision.EffectLab\\Vision.EffectLab.csproj"
+    ]
+  }
+}

@@ -6,7 +6,6 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Başlatılıyor...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Seçilen stille ışınlan (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Işınlanmayı kullanmak için özel bir arka plan seçin</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Otomatik başlatma değiştirilemedi: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Ekran kartı (önerilen)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>İşlemci (CPU)</value></data>
@@ -80,15 +79,14 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Görüntüyü sıfırla</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Işınlanma (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Arka plan ekle...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Özel bir arka planla çalışır. Kısayol: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>İlham kaynağı: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Huzme rengi</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub'daki proje</value></data>
-  <data name="Ui.Support" xml:space="preserve"><value>☕ Bana bir kahve ısmarla</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision ücretsizdir. İşinize yarıyorsa projeyi destekleyebilirsiniz.</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Orijinal Vision'ı destekle</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Corbie, Adam Osmański'nin Vision projesine dayanır. Özgün projenin destek sayfasını açar.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Sanal kamera</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom veya Discord'da “DirectShow Softcam” kamerasını seçin.</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Önce Vision'ı, ardından görüşme uygulamanızı açın.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Önce Corbie'ı, ardından görüşme uygulamanızı açın.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Bilgisayar kamerası</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Bir kamerayı aynı anda yalnızca bir uygulama kullanabilir – Teams'te ayrıca seçmeyin.</value></data>
   <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Görüntü yok mu? Windows gizlilik ayarlarında masaüstü uygulamalarının kameraya erişmesine izin verin.</value></data>
@@ -113,9 +111,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Ekranı kapla</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Önceki boyut</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Kapat</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Vision'ın yeni bir sürümü mevcut: {0}.</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Corbie'ın yeni bir sürümü mevcut: {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>{0} sürümü indiriliyor… %{1}</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>{0} sürümü hazır. Vision kapatıldığında yüklenecek.</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>{0} sürümü hazır. Corbie kapatıldığında yüklenecek.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Güncelle</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Şimdi yükle</value></data>
   <data name="Update.Download" xml:space="preserve"><value>İndir</value></data>

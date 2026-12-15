@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Non connecté</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Recherche de l'ordinateur...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Ordinateur introuvable. Vérifiez que Vision est lancé sur le PC et que les deux appareils sont sur le même réseau Wi-Fi.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Ordinateur introuvable. Vérifiez que Corbie est lancé sur le PC et que les deux appareils sont sur le même réseau Wi-Fi.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>Connexion à {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>Connecté à {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Accès à la caméra refusé</value></data>
@@ -25,7 +25,7 @@
   <data name="Label_Language" xml:space="preserve"><value>Langue</value></data>
   <data name="Language_Auto" xml:space="preserve"><value>Automatique (système)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Comment se connecter</value></data>
-  <data name="Help_Step1" xml:space="preserve"><value>Lancez Vision sur votre ordinateur.</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Lancez Corbie sur votre ordinateur.</value></data>
   <data name="Help_Step2" xml:space="preserve"><value>Le téléphone et l'ordinateur doivent être sur le même réseau Wi-Fi.</value></data>
   <data name="Help_Step3" xml:space="preserve"><value>Appuyez sur « Se connecter à l'ordinateur », puis choisissez la caméra « DirectShow Softcam » dans Teams ou Zoom.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Fermer</value></data>

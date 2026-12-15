@@ -426,3 +426,47 @@ FodyWeavers.xsd
 #*.lscache
 *.keystore
 artifacts/
+
+# ---------------------------------------------------------------------------------------------------------------
+# Corbie: private data and secrets must never be committed
+# ---------------------------------------------------------------------------------------------------------------
+
+# Environment files and credentials (nothing in this project needs them to build)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.snk
+*.jks
+secrets.json
+*.secrets.json
+
+# Camera data: empty-room pictures (RoomPlates), recordings, extracted frames, diagnostics
+RoomPlates/
+trigger-log.csv
+*.plate.png
+*.avi
+*.mp4
+*.mkv
+*.mov
+*.m4v
+*.webm
+/frames/
+/refframes/
+/lab-out/
+/dump/
+
+# Local build, publish and installer output; scratch folders
+publish/
+*.log
+tmp/
+scratch/
+
+# Tool and editor state that belongs to one machine
+.claude/
+.vscode/settings.json
+.idea/
+Thumbs.db
+Desktop.ini

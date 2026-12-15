@@ -388,6 +388,6 @@ dotnet_naming_style.s_camelcase.word_separator =
 dotnet_naming_style.s_camelcase.capitalization = camel_case
 
 
-# Vision: przestrzenie nazw w jednej linii (file-scoped)
+# Corbie (like the original Vision): przestrzenie nazw w jednej linii (file-scoped)
 [*.cs]
 csharp_style_namespace_declarations = file_scoped:warning
