@@ -1,6 +1,6 @@
 # Contributing to Corbie
 
-Thank you for your interest. Corbie is an **experimental preview**, derived from [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański and maintained separately from it, and help is welcome, especially **testing on other hardware and in real applications** (see the table in the [README](README.md#what-has-been-tested)).
+Thank you for your interest. Corbie is an independently maintained project, derived from [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański and maintained separately from it, and help is welcome, especially **testing on other hardware and in real applications** (see the table in the [README](README.md#what-has-been-tested)).
 
 By contributing you agree that your contribution is licensed under the **GNU General Public License v3.0**, like the rest of the project ([LICENSE](LICENSE)).
 
@@ -28,7 +28,7 @@ dotnet build Vision.Windows.slnf -c Release
 dotnet test  Vision.Windows.slnf -c Release
 ```
 
-- Run the app from source: `dotnet run --project src\Vision.Desktop -c Release`. Register the virtual camera once from an administrator prompt (`regsvr32 third_party\softcam\softcam.dll`), and then run `tools\Rename-VirtualCamera.ps1` if you want the name *Vision Virtual Camera*.
+- Run the app from source: `dotnet run --project src\Vision.Desktop -c Release`. Register the virtual camera once from an administrator prompt (`regsvr32 third_party\softcam\softcam.dll`), and then run `tools\Rename-VirtualCamera.ps1` if you want the name *Corbie Virtual Camera*.
 - **Keep the path short.** The native OpenCvSharp library crashes when the path of the program is longer than 260 characters (for example a deeply nested folder). Clone to something like `C:\src\Corbie`.
 - Build the installer: install [Inno Setup 6](https://jrsoftware.org/isinfo.php), then `powershell -ExecutionPolicy Bypass -File tools\Build-Installer.ps1`. The result is `artifacts\Corbie-Setup-<version>.exe` with a `.sha256` file. `artifacts\` is ignored by git.
 - `tools\Vision.EffectLab` renders effects offline from a video or from synthetic frames (`--gallery`, `--conceal plate|inpaint`, benchmarks). Its output goes to a folder you choose; **do not commit it**.

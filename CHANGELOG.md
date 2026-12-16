@@ -2,21 +2,22 @@
 
 All notable changes to **Corbie**, an independently maintained project derived from [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański. The entries from 2.1.1 downwards describe the original project and use its name, *Vision*; they are kept as they were.
 
-## 2.2.0 - experimental preview (first Corbie release)
+## 1.0.0 - first official release
 
-This is a **preview**, not a stable release. In a live test on the maintainer's laptop (2026-12-16, build `a8d64b5`) the effect worked, hidden stayed hidden, and Corbie never brought the person back by itself; a faint trace can follow the hands while hidden. Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have not been tested. See *What has been tested* in the [README](README.md).
+This is the **first official release of Corbie**, and Corbie's own numbering starts here. Early preview builds carried the number 2.2.0 (tag `v2.2.0`, published as a pre-release on 2026-12-16); that number continued Vision's 2.x numbering and is development history, not a Corbie release. In a live test on the maintainer's laptop (2026-12-16, preview build `a8d64b5`) the effect worked, hidden stayed hidden, and Corbie never brought the person back by itself; a faint trace can follow the hands while hidden. Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have been verified with Corbie by the maintainer. See *What has been tested* in the [README](README.md) and the [usage guide](docs/USAGE.md).
 
 ### Corbie: the project
 
-- **New name and identity.** The program is *Corbie* (`Corbie.exe`), with its own settings and room pictures in `%AppData%\Corbie`, its own installer identity, firewall rule names and Run-key entry, so it installs **next to** Vision instead of replacing it. Code namespaces and project folders keep the `Vision.*` names to keep merging from the original project easy. The virtual camera keeps the name **Vision Virtual Camera** (it belongs to the shared driver registration).
-- **Based on Vision 2.1.1, not on 3.0.0.** Corbie branches from commit `6a6ce0f`. The original project released Vision 3.0.0 on 15 December 2026 (shared core, Linux port, its own hand-gesture trigger); that work is **not merged** into Corbie. The default branch here is `corbie`; the branches `main` and `dev` and the tags `v2.1.0`, `v2.1.1` and `v3.0.0` are the original project's and are kept unchanged.
+- **New name and identity.** The program is *Corbie* (`Corbie.exe`), with its own settings and room pictures in `%AppData%\Corbie`, its own installer identity, firewall rule names and Run-key entry, so it installs **next to** Vision instead of replacing it. Code namespaces and project folders keep the `Vision.*` names to keep merging from the original project easy. The virtual camera is named **Corbie Virtual Camera**.
+- **Based on Vision 2.1.1, not on 3.0.0.** Corbie branches from commit `6a6ce0f`. The original project released Vision 3.0.0 on 15 December 2026 (shared core, Linux port, its own hand-gesture trigger); that work is **not merged** into Corbie. The default branch here is `corbie`; the branches `main` and `dev` and the tags `v2.1.0`, `v2.1.1` and `v3.0.0` are the original project's and are kept unchanged; `v2.2.0` marks an early Corbie preview build and is development history, not a release.
 - **Updates come from this repository.** The update check reads this repository's releases (not the original project's), skips drafts and pre-releases, and new installations default to *Notify me only*.
-- **Shared virtual camera driver.** Corbie and Vision use the same Softcam registration, so they must not run at the same time. The Corbie uninstaller leaves the driver registered if Vision is still installed.
+- **Shared virtual camera driver.** Corbie and Vision use the same Softcam filter (one fixed identity and the same DLL), so they must not run at the same time. While Corbie is installed the camera is named *Corbie Virtual Camera* for both programs. Uninstalling Corbie while Vision is installed is designed to register Vision's copy of the driver again; without Vision the camera is removed.
 - **New application icon.** The icon inherited from Vision closely resembles the Windows 11 Camera app icon, and its license could not be verified, so Corbie ships an original one instead: a crow from its own procedural model in front of a pale moon (`tools\Vision.EffectLab --icon`). The Android companion app uses the same picture.
 - Licensing and attribution: GPL-3.0, original copyright notices kept, third-party notices in English (`THIRD-PARTY-NOTICES.md`; the Polish original is `THIRD-PARTY-NOTICES.pl.md`), plus `SECURITY.md` and `CONTRIBUTING.md`.
 
 ### Added
 
+- **Usage guide** (`docs/USAGE.md`): install, calibrate, choose **Corbie Virtual Camera** by hand in Microsoft Teams, Zoom, Discord, Telegram Desktop and Google Meet, troubleshooting, and what to expect when Vision is installed too.
 - **Clean-plate room calibration.** The body is *replaced* by the real room instead of being learned around: **Calibrate empty room** (Teleport panel) asks you to leave the frame, waits until the picture is empty and still, records about 6 seconds of the empty room, builds a per-pixel median plate, stores it in `%AppData%\Corbie\RoomPlates` (one per camera) and uses it to replace the complete person region - body, hair, hands and the shadow or skin-coloured edge pixels around them - with matched sensor noise and a feather only at the outer edge. Lighting changes are followed by a gain/offset fitted far from the person plus a smooth correction around it; the stored plate is never modified by live frames. Without a plate the vanish is refused with an explanation instead of falling back to a blurred silhouette. The old "learn the room while you move" memory (which left a body-shaped smudge) is removed.
 - **Hidden stays hidden.** A persistent two-state system: after the crows fly away Corbie keeps sending the empty room until a deliberate seal, **F11**, **T**, the hotkey or the Teleport button brings you back (the crows return and rebuild you). There are no timers: a person or hand being detected, a lost seal, a new camera frame, the animation ending, a segmentation/GPU failure or a compositor rebuild cannot restore the camera image. The seal detector runs while hidden; a held seal causes exactly one transition (release detection, hold time, debounce, cooldown); input during the animation is ignored. Covered by automated tests with a fake clock (60+ s hidden, clock jumps, detector flicker, a seal held for 30 s, seal and hotkey at the same moment).
 - **3D crow swarm for Karasu Bunshin.** The person darkens into ink and bursts into hundreds of animated 3D crows (instanced GPU rendering with wing flapping, motion blur and two levels of detail) that swirl in front of and behind the body, then scatter and reveal the room; the reappearance is the exact reverse. Crow count and the red flash are adjustable. If no Direct3D 11 device is available, the original 2D sprite version of the effect is used.
@@ -34,30 +35,30 @@ This is a **preview**, not a stable release. In a live test on the maintainer's 
 - **Steady 30 fps.** Camera frames reach one processing thread through a "newest frame wins" mailbox instead of being dropped while a frame is in flight, which had halved the output rate (about 20 fps idle, 12-15 fps during the effect, on the 1280x720 webcam). The status bar shows the camera size and the frames delivered to the virtual camera. During the effect the person matte is refreshed at about 15 Hz.
 - **Slow cameras.** A webcam that lowers its own frame rate in a dim room (10 fps measured) no longer makes the crows stutter: while the effect runs, the last camera frame is run through the effect again at the output rate (the person matte is reused), so the flock keeps moving (about 25 fps measured at the virtual camera with a 10 fps camera). Outside the transitions the output still follows the camera, so in dim light it is the camera's own 10 fps.
 - **Phone input on demand.** The TCP listener (port 5000) and the discovery responder (UDP 5001) are opened only while *Phone (Wi-Fi)* is the selected source; a webcam-only session opens no network port.
-- **Virtual camera name.** The installer renames the virtual camera from "DirectShow Softcam" to "Vision Virtual Camera"; `tools\Rename-VirtualCamera.ps1` does the same for source builds (needs administrator rights). The app never offers its own virtual camera as an input (it would feed back).
+- **Virtual camera name.** The installer renames the virtual camera from "DirectShow Softcam" to "Corbie Virtual Camera"; `tools\Rename-VirtualCamera.ps1` does the same for source builds (needs administrator rights). The app never offers its own virtual camera as an input (it would feed back); the name the early preview used, "Vision Virtual Camera", is recognised as well.
 
 ### Removed
 
 - The old "learned room" concealment (`LearnedBackgroundConcealment`, `CleanPlateConcealment`), replaced by the calibrated plate.
 
-### Verified live (2026-12-16, build `2.2.0+a8d64b5`)
+### Verified (2026-12-16)
 
-- One laptop, one room, built-in 1280x720 webcam, about 16 minutes: 27 vanish and return transitions (21 by hand seal, 6 by **F11**), all completed. Hidden stayed hidden (longest stretch about 5 minutes, until the program was closed) and Corbie never brought the person back by itself. About 30 fps at the virtual camera and no frozen output.
-- Unit tests: 146 desktop + 11 protocol pass on commit `fecc5f3`.
-- Installer: installed and started on the maintainer's PC (which also has Vision, .NET and the Visual C++ runtime); the installed program is byte-identical to the build tested live.
+- **Live test, preview build `2.2.0+a8d64b5`.** One laptop, one room, built-in 1280x720 webcam, about 16 minutes: 27 vanish and return transitions (21 by hand seal, 6 by **F11**), all completed. Hidden stayed hidden (longest stretch about 5 minutes, until the program was closed) and Corbie never brought the person back by itself. About 30 fps at the virtual camera and no frozen output. Since that build, the shipped code changed only in the version number, the camera's display name (and a rule that keeps the preview's old name out of the camera list) and the installer script.
+- **Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet** have been verified with Corbie by the maintainer (reported 2026-12-16, with the preview build above; the app versions and the browser were not recorded).
+- **Unit tests:** 148 desktop + 11 protocol pass on commit `5d6666c`.
+- **Installer:** the 1.0.0 installer is built from commit `5d6666c`. The 1.0.0 installer and uninstaller have not been run yet; the 2.2.0 preview installer was installed and started on the maintainer's PC.
 
 ### Known issues
 
 - **Traces can follow the hands while hidden.** The clean-plate replacement hides the person, but when the hands move in the frame a faint trace was seen following them. Not solved.
 - Calibration can fail and have to be repeated (the first attempt failed in the live test).
-- The virtual camera is listed as **Vision Virtual Camera** in this release.
+- Corbie and the original Vision share one virtual camera registration: installing, repairing or uninstalling Vision can reset the name to *DirectShow Softcam* or remove the camera. Run Corbie's installer again to restore it.
 - ONNX Runtime's Windows diagnostic trace events are not switched off; Corbie adds no telemetry of its own.
 
 ### Not verified yet
 
 - A second lighting condition, a 10-minute hidden period out of frame, and a long false-trigger check.
-- The installer on a clean machine, and the uninstaller (including the hand-over of the shared virtual camera to an installed Vision).
-- Zoom, Microsoft Teams, Telegram Desktop, Discord, Google Meet.
+- The 1.0.0 installer and uninstaller (install over the preview, hand-over of the shared camera to an installed Vision on uninstall, fresh install), the installer on a clean machine, and installing or uninstalling on a PC without the original Vision.
 
 ## 2.1.1
 

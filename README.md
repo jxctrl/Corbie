@@ -6,9 +6,9 @@
 
 *Corbie is an old Scots word for a crow.* Corbie is an independently maintained project, derived from [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański under the same GPL-3.0 license; see [License and attribution](#license-and-attribution).
 
-> **Status: experimental preview (2.2.0).** In a live test on the maintainer's laptop (about 16 minutes, 27 vanish and return transitions by hand seal and **F11**) the effect worked, you stayed hidden until you chose to come back, and Corbie never brought you back by itself. **Known issue:** while you are hidden, a faint trace can follow your hands when you move them in the frame. **Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have not been tested yet.** Read [What has been tested](#what-has-been-tested) and [Known limitations](#known-limitations) before relying on it.
+> **Corbie 1.0.0 is the first official release.** In a live test on the maintainer's laptop (about 16 minutes, 27 vanish and return transitions by hand seal and **F11**) the effect worked, you stayed hidden until you chose to come back, and Corbie never brought you back by itself. **Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have each been verified with Corbie by the maintainer.** **Known issue:** while you are hidden, a faint trace can follow your hands when you move them in the frame. Corbie was tested on one laptop in one room; read [What has been tested](#what-has-been-tested) and [Known limitations](#known-limitations) before relying on it.
 
-**Download:** the installer is on the [Releases page](https://github.com/jxctrl/Corbie/releases) · **Problems and test reports:** [Issues](https://github.com/jxctrl/Corbie/issues)
+**Download:** the installer is on the [Releases page](https://github.com/jxctrl/Corbie/releases) · **New here?** Start with [Installation and usage](#installation-and-usage) · **Problems and test reports:** [Issues](https://github.com/jxctrl/Corbie/issues)
 
 ![The procedural 3D crow model used by Corbie, rendered by its own renderer](docs/images/crow-model.png)
 
@@ -16,7 +16,34 @@
 
 ## Contents
 
-[What it does](#what-it-does) · [How the crow effect works](#how-the-crow-effect-works) · [Features](#main-features) · [Requirements](#requirements) · [Installation](#installation) · [First-time setup](#first-time-setup-calibrate-the-empty-room) · [Vanish and return](#vanish-and-return) · [F11](#f11-backup-control) · [Other applications](#using-corbie-in-another-application) · [Troubleshooting](#troubleshooting) · [Known limitations](#known-limitations) · [Tested](#what-has-been-tested) · [Building](#building-from-source) · [License](#license-and-attribution)
+[Installation and usage](#installation-and-usage) · [What it does](#what-it-does) · [How the crow effect works](#how-the-crow-effect-works) · [Features](#main-features) · [Requirements](#requirements) · [First-time setup](#first-time-setup-calibrate-the-empty-room) · [Vanish and return](#vanish-and-return) · [F11](#f11-backup-control) · [Troubleshooting](#troubleshooting) · [Known limitations](#known-limitations) · [Tested](#what-has-been-tested) · [Building](#building-from-source) · [License](#license-and-attribution)
+
+## Installation and usage
+
+> **New to Corbie? Follow the step-by-step guide: [docs/USAGE.md](docs/USAGE.md).** It has beginner-friendly instructions for **Microsoft Teams**, **Zoom**, **Discord**, **Telegram Desktop** and **Google Meet**.
+
+1. **Download** `Corbie-Setup-1.0.0.exe` from the [Releases page](https://github.com/jxctrl/Corbie/releases) and compare its SHA-256 with the value in the release notes: `Get-FileHash .\Corbie-Setup-1.0.0.exe -Algorithm SHA256`.
+2. **Install.** Quit your video-call apps first (also from the notification area). Run the installer. It is **not code-signed**, so Windows SmartScreen may show a warning: choose **More info → Run anyway**. Windows asks for administrator permission once, because the installer registers the virtual camera for the whole PC. Corbie goes to `C:\Program Files\Corbie` with Start menu and desktop shortcuts and an uninstaller, and does **not** replace an existing Vision installation.
+3. **Start Corbie** from the Start menu and, once, [calibrate the empty room](#first-time-setup-calibrate-the-empty-room). Keep Corbie running during your call.
+4. **Choose the camera in your call app. This step is manual.** Opening Corbie does **not** change the camera inside other applications. Open the video or camera settings of your app, find the **Camera** drop-down and choose **Corbie Virtual Camera**. Do not choose *Integrated Camera*, *Windows Virtual Camera* or any other camera. Corbie's picture then appears in the app: you, or the empty room after you have vanished. Most apps remember the choice.
+
+| Application | Where the camera drop-down is |
+|---|---|
+| **Microsoft Teams** | **Settings and more (⋯)** → **Settings** → **Devices** → **Camera** |
+| **Zoom** | profile picture → **Settings** → **Video** → **Camera**; in a meeting: the **^** arrow next to **Start Video** / **Stop Video** → **Select a Camera** |
+| **Discord** | **User Settings** (gear icon, bottom left) → **Voice & Video** → **Camera** |
+| **Telegram Desktop** | menu **☰** → **Settings** → **Speakers and Camera** → **Camera** |
+| **Google Meet** (in a browser) | the arrow next to the camera button, or **More options (⋮)** → **Settings** → **Video** → **Camera** |
+
+If **Corbie Virtual Camera** is not in the list, start Corbie first, quit the call app completely (also from the notification area) and open it again. More help: the [troubleshooting table](docs/USAGE.md#6-if-something-does-not-work) of the guide.
+
+**Good to know**
+
+- Only the DirectShow virtual-camera interface is provided, so **64-bit applications only**; some Microsoft Store apps may not list DirectShow cameras. Windows 11 x64 is the tested system, see [Requirements](#requirements).
+- **Corbie and the original Vision share one virtual camera driver. Do not run them at the same time.** While Corbie is installed, the shared camera is named *Corbie Virtual Camera* for both. Uninstalling Corbie while Vision is still installed is designed to register Vision's own copy of the driver again (see [What has been tested](#what-has-been-tested)); the guide explains [what else to expect](docs/USAGE.md#7-corbie-and-the-original-vision-on-the-same-pc).
+- Coming from the early preview (numbered 2.2.0)? Run this installer over it. Apps that remembered the old camera name (*Vision Virtual Camera*) show your normal webcam until you choose **Corbie Virtual Camera** again.
+- **Uninstall:** Settings → Apps → Installed apps → Corbie → Uninstall. It asks whether to delete your settings and room pictures in `%AppData%\Corbie`; by default it keeps them.
+- To build the installer yourself, see [Building from source](#building-from-source).
 
 ## What it does
 
@@ -70,19 +97,6 @@ Instant Transmission, Ranger Teleport (6 beam colours), Kawarimi no Jutsu, Kamui
 | **Tested hardware** | Developed and tested on one laptop: Intel Core Ultra 9 275HX, NVIDIA GeForce RTX 5070 Laptop GPU, 32 GB RAM. Other hardware is untested. |
 | **Software** | Nothing to install for Corbie itself: the installer includes the .NET runtime, the AI models and, if your PC lacks a recent one, the Microsoft Visual C++ runtime. |
 
-## Installation
-
-Installers are attached to [GitHub Releases](https://github.com/jxctrl/Corbie/releases); Corbie 2.2.0 is published there as a **pre-release** (experimental preview). To build the installer yourself, see [Building from source](#building-from-source).
-
-1. Download `Corbie-Setup-<version>.exe` and compare its SHA-256 with the value in the release notes: `Get-FileHash .\Corbie-Setup-<version>.exe -Algorithm SHA256`.
-2. Run it. The installer is **not code-signed**, so Windows SmartScreen may show a warning: choose **More info → Run anyway**. Windows asks for administrator permission once, because the installer registers the virtual camera for the whole PC.
-3. Corbie is installed to `C:\Program Files\Corbie`, with Start menu and desktop shortcuts and an uninstaller. It does **not** replace an existing Vision installation: they have different identities and settings.
-4. Start **Corbie** from the Start menu. No terminal or scripts are needed.
-
-**Do not run Corbie and the original Vision at the same time:** they use the same virtual camera driver. While Corbie is installed, the shared virtual camera is registered to Corbie's copy of the driver (the same file) and is listed as *Vision Virtual Camera* in every application, including the original Vision. If you keep both installed, the Corbie uninstaller is designed to register the original Vision's copy again; this has **not been verified yet**.
-
-To remove Corbie use **Settings → Apps → Installed apps → Corbie → Uninstall**. The uninstaller unregisters the virtual camera (unless the original Vision still needs it) and asks whether to delete your settings and room pictures in `%AppData%\Corbie`; by default it keeps them.
-
 ## First-time setup: calibrate the empty room
 
 Do this once for each camera, and again whenever the camera or the room changes.
@@ -113,24 +127,16 @@ If the recording is discarded, the room is too dark, or the frame never calms do
 
 Browsers use F11 for full screen. While Corbie runs with the backup enabled, F11 no longer toggles full screen there; untick **Also use F11 as a backup shortcut** in the Teleport panel if you need that. If another program already owns F11, Corbie tells you, and F11 still works while the Corbie window has the focus.
 
-## Using Corbie in another application
-
-1. Start **Corbie first**, then your calling application (camera lists are read when an application starts).
-2. In the other application's video settings choose **Vision Virtual Camera**. In this release the camera keeps the name of the original project's driver registration; a rename to *Corbie Virtual Camera* is planned. If the installer's rename step did not run, it is listed as **DirectShow Softcam**; `tools\Rename-VirtualCamera.ps1` renames it (it asks for administrator rights).
-3. Turn off the physical webcam in that application; a webcam can be used by one program at a time.
-
-Only the DirectShow virtual-camera interface is provided. **No specific application has been verified yet** (see below). Some Microsoft Store apps may not list DirectShow virtual cameras, and 32-bit applications cannot see the 64-bit filter.
-
 ## Troubleshooting
 
 - **"Calibrate the empty room first".** No plate exists for this camera; see [First-time setup](#first-time-setup-calibrate-the-empty-room).
 - **The calibration keeps restarting.** Something moves in the frame: a person, a screen, a fan, flickering light, or an auto-exposure that keeps adjusting. Fix it and try again.
 - **The room looks different after vanishing.** The camera moved, or the room or lighting changed a lot. Corbie shows a warning when the live picture no longer matches the plate; calibrate again.
 - **I am hidden and want to come back.** Make the seal again (relax your hands first), or press **F11**, **T** or the hotkey. Corbie never brings you back on its own.
-- **The other application does not list the camera.** Start Corbie first, restart the other application fully (also from the tray), and check that it is a 64-bit application.
+- **The other application does not list Corbie Virtual Camera.** Start Corbie first, quit the other application completely (also from the notification area), open it again, and check that it is a 64-bit application. If the camera is listed as *DirectShow Softcam*, run the Corbie installer again. More in the [guide](docs/USAGE.md#6-if-something-does-not-work).
 - **"Camera is used by another app".** Close the other program, or choose the virtual camera there instead of the physical one. Allow desktop apps to use the camera in *Settings → Privacy & security → Camera*.
 - **Only about 10 fps in a dim room.** Some webcams lower their own frame rate in low light and their drivers do not let applications prevent it. In good light the test laptop delivered 30 fps.
-- **The camera disappeared after I uninstalled the original Vision.** Corbie and Vision share one virtual camera driver registration; removing Vision can remove it. Reinstall Corbie, or run `regsvr32 "C:\Program Files\Corbie\softcam.dll"` from an administrator prompt.
+- **The camera disappeared, or is called *DirectShow Softcam*, after I uninstalled, repaired or reinstalled the original Vision.** Corbie and Vision share one virtual camera registration, so changing Vision's can remove or rename it. Run the Corbie installer again. (From source: `regsvr32 "<Corbie folder>\softcam.dll"` from an administrator prompt, then `tools\Rename-VirtualCamera.ps1`.)
 - **Ctrl+Shift+V no longer pastes as plain text.** Corbie owns that hotkey while it runs. Change it in the Teleport panel.
 - **Diagnostics.** Set the environment variable `CORBIE_TRIGGER_LOG=1` before starting Corbie to write `trigger-log.csv` (events, state changes with reasons, timings; never any image data) to the data folder. `CORBIE_DATA_DIR` selects another data folder.
 
@@ -141,10 +147,9 @@ Only the DirectShow virtual-camera interface is provided. **No specific applicat
 - Shadows or reflections you cast far from your silhouette (outside the zone around you that Corbie examines) are not removed. The crows' own shadows are not modelled.
 - Output is fixed at **1280×720, 30 fps**. 1080p output is not implemented.
 - DirectShow only; 64-bit applications only. Windows 11 x64 only is tested.
-- One virtual camera driver is shared with the original Vision.
+- **One virtual camera driver is shared with the original Vision**, with one fixed identity. While Corbie is installed the camera is named *Corbie Virtual Camera* for both programs, and the two must not run at the same time. Installing, repairing or uninstalling the original Vision can reset the name to *DirectShow Softcam* or remove the camera; run Corbie's installer again to restore it. A separate camera identity for Corbie would need a rebuilt driver and is not part of this release.
 - The installer and the executables are **not code-signed**.
-- The installer was installed and started on the development PC only. That PC already had the .NET and Visual C++ runtimes and the original Vision, so this is **not a clean-machine test**, and the **uninstaller has not been verified yet**.
-- The virtual camera is listed as **Vision Virtual Camera** in this release (see above).
+- The installer has been run only on the maintainer's PC, which already had the .NET and Visual C++ runtimes and the original Vision. There is **no clean-machine test**, and installing or uninstalling on a PC **without** the original Vision has not been run.
 - Corbie adds no telemetry of its own, but the ONNX Runtime library it uses can emit Windows diagnostic trace events (ETW), which this release does not switch off.
 - Calibration can fail: in the live test the first attempt failed and the second succeeded. If it fails, repeat it (see Troubleshooting).
 - The optional Android companion app from the original project (phone as webcam) is included in the repository but was **not built or tested here**; only its visible name was changed to Corbie. Its package id (`ApplicationId` in `src/Vision.Mobile/Vision.Mobile.csproj`) is still the original project's and must be changed before anyone builds and distributes an APK.
@@ -154,13 +159,13 @@ Only the DirectShow virtual-camera interface is provided. **No specific applicat
 
 | Area | Status |
 |---|---|
-| Unit tests: 146 desktop + 11 protocol | Passing, run on 2026-12-16 on commit `fecc5f3` (the tip of `corbie`) |
-| Release build, self-contained publish, installer build | Done. The installer on the Releases page was built from commit `a8d64b5`; `Corbie.exe` reports version `2.2.0+a8d64b5…`. Later commits on `corbie` change only tests and documentation |
-| **Live test in a real room** (build `a8d64b5`) | 2026-12-16, one laptop, one room, built-in 1280×720 webcam, about 16 minutes: 27 vanish and return transitions (21 by hand seal, 6 by **F11**), all completed. Corbie never brought the person back by itself; the longest hidden stretch lasted about 5 minutes (until the program was closed). The camera and the virtual camera ran at about 30 fps (average 29.9) and the output never stopped. **Known issue:** while hidden, faint traces followed the hands when they moved. The first calibration attempt failed; the second worked |
+| Unit tests: 148 desktop + 11 protocol | Passing, run on 2026-12-16 on commit `5d6666c`, the code of Corbie 1.0.0 |
+| Release build, self-contained publish, installer build | Done for 1.0.0 from commit `5d6666c` (Inno Setup 6.7.3): 0 build errors. `Corbie.exe` reports version `1.0.0+5d6666c…`. The installer is 127,954,942 bytes; its SHA-256 is in the release notes |
+| **Live test in a real room** (preview build `2.2.0+a8d64b5`) | 2026-12-16, one laptop, one room, built-in 1280×720 webcam, about 16 minutes: 27 vanish and return transitions (21 by hand seal, 6 by **F11**), all completed. Corbie never brought the person back by itself; the longest hidden stretch lasted about 5 minutes (until the program was closed). The camera and the virtual camera ran at about 30 fps (average 29.9) and the output never stopped. **Known issue:** while hidden, faint traces followed the hands when they moved. The first calibration attempt failed; the second worked. Since that build the shipped code has changed only in the version number, the display name of the virtual camera (with a rule that keeps the preview's old name out of the camera list) and the installer script |
 | Not covered by that test | A second lighting condition, a 10-minute hidden period out of frame, a long false-trigger check |
-| Installer (administrator steps) | Installed and started on the maintainer's PC on 2026-12-16 (not a clean machine, see above): no errors; the files, shortcuts, uninstall entry, two firewall rules and the camera registration were as designed; the installed program is byte-identical to the build tested live. **The uninstaller has not been verified yet** |
+| Installer and uninstaller | The **2.2.0 preview** installer, which has the same install logic apart from the camera name, was installed and started on the maintainer's PC on 2026-12-16 (not a clean machine: it already had .NET, the Visual C++ runtime and the original Vision): no errors; the files, shortcuts, uninstall entry, two firewall rules and the camera registration were as designed. **The 1.0.0 installer and the uninstaller have not been run yet.** |
 | Network behaviour | Live test (update check off): no network connection and no open phone-source port one minute after start. After installation (update check on): one HTTPS connection to GitHub, the update check, about 12 seconds after start |
-| Zoom, Microsoft Teams, Telegram Desktop, Discord, Google Meet | **Not verified.** The only application-level check so far was an earlier build seen through headless Microsoft Edge (WebRTC): it listed the virtual camera, opened it at 1280×720 and received about 30 fps; that is not a verification of any of the applications named here |
+| **Zoom, Microsoft Teams, Discord, Telegram Desktop, Google Meet** | **Verified with Corbie by the maintainer** (reported 2026-12-16; the desktop apps of Zoom, Teams, Discord and Telegram on Windows 11, and Google Meet in a web browser). This was done with the preview build `2.2.0+a8d64b5`, in which the camera was still named *Vision Virtual Camera*; Corbie 1.0.0 differs only in the display name of the camera (see the live-test row). The app versions and the browser were not recorded. Other applications are untested. The menu names in [docs/USAGE.md](docs/USAGE.md) come from the apps' documentation |
 
 ## Building from source
 
@@ -181,7 +186,7 @@ Project layout:
 ```
 src/Vision.Desktop/   Corbie for Windows (WPF, MVVM): cameras, pipeline, matting, crow renderer, clean plate, seal detection
 src/Vision.Protocol/  protocol shared with the optional phone app
-src/Vision.Mobile/    optional Android app from the original project (not part of this preview)
+src/Vision.Mobile/    optional Android app from the original project (not part of this release)
 tests/                unit tests (synthetic data only; no camera images)
 tools/                Build-Installer.ps1, Rename-VirtualCamera.ps1, Vision.EffectLab (offline renderer), Vision.TestSender
 installer/            Inno Setup script
@@ -202,7 +207,7 @@ The code namespaces and project names keep the original `Vision.*` names so that
 Corbie is free software under the **GNU General Public License v3.0**, see [LICENSE](LICENSE).
 
 - **Original work:** Vision, Copyright © Adam Osmański, <https://github.com/adamosmanski/Vision>, GPL-3.0. Corbie is derived from Vision 2.1.1 (commit `6a6ce0f`; work on Corbie began in December 2026) and is maintained separately from it. The original copyright and license notices are kept, and the original commit history is preserved in this repository.
-- **The original has moved on, and Corbie has not followed yet.** On 15 December 2026 the original project released Vision 3.0.0 (commit `0074e05`, tag `v3.0.0`): a shared desktop core, a Linux port and its own hand-gesture trigger. Corbie 2.2.0 is **based on 2.1.1 and does not include any of that**. Merging 3.0.0 is open work: both projects changed the same areas (project layout, hand gestures, hotkeys), so it needs design decisions rather than a mechanical merge. Corbie's own work is on the default branch `corbie`, and its releases are on the Releases page. The branches `main` and `dev` and the tags `v2.1.0`, `v2.1.1` and `v3.0.0` come from the original project's history and are kept unchanged for attribution; they are not Corbie releases.
+- **The original has moved on, and Corbie has not followed yet.** On 15 December 2026 the original project released Vision 3.0.0 (commit `0074e05`, tag `v3.0.0`): a shared desktop core, a Linux port and its own hand-gesture trigger. Corbie 1.0.0 is **based on 2.1.1 and does not include any of that**. Merging 3.0.0 is open work: both projects changed the same areas (project layout, hand gestures, hotkeys), so it needs design decisions rather than a mechanical merge. Corbie's own work is on the default branch `corbie`, and its releases are on the Releases page; Corbie's own numbering starts at 1.0.0. The branches `main` and `dev` and the tags `v2.1.0`, `v2.1.1` and `v3.0.0` come from the original project's history and are kept unchanged for attribution; they are not Corbie releases. The tag `v2.2.0` marks an early Corbie preview build that continued Vision's 2.x numbering; it is development history and is kept unchanged.
 - **Modifications (December 2026)**, Copyright © Corbie contributors, also under GPL-3.0: the GPU-rendered 3D crow swarm (the original 2D sprite crows stay as a fallback), a new original application icon (generated from the crow model by `tools\Vision.EffectLab`), the clean-room calibration and plate concealment, the persistent hidden-state controller, the hand-seal detector, the F11 backup hotkey, the diagnostics log, the Windows installer and packaging scripts, the new test suite, and the renaming to Corbie. See [CHANGELOG.md](CHANGELOG.md) and the git history for the details.
 - **Third-party components:** [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every dependency, model and tool with its license.
 - Corbie is **not affiliated with or endorsed by** Adam Osmański (beyond the license), nor by the owners of any franchise that inspired an effect. The names of anime, film and game techniques are used only to describe what inspired an effect; no official artwork, logos, music or promotional material is used.

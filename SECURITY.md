@@ -2,11 +2,12 @@
 
 ## Supported versions
 
-Corbie is an **experimental preview**. Only the latest release receives fixes.
+Only the latest release receives fixes.
 
 | Version | Supported |
 |---|---|
-| 2.2.x (preview) | yes |
+| 1.0.x | yes |
+| 2.2.0 early preview build | no, please update to the latest release |
 | the original Vision project (any version, including 3.x) | no, see the original repository |
 
 ## Reporting a vulnerability
@@ -20,7 +21,7 @@ Please include what you found, how to reproduce it, the affected version, and th
 ## What is worth reporting
 
 - **The installer** runs with administrator rights. It writes to `C:\Program Files\Corbie`, registers the DirectShow virtual camera filter machine-wide, can install Microsoft's Visual C++ runtime, and adds Windows Firewall rules for private networks (used only by the optional phone source).
-- **The update check** asks the GitHub API for the latest non-draft, non-pre-release release of this repository (so a preview such as 2.2.0 is never offered as an update). The downloaded installer is compared with the size and, when GitHub provides one for the asset, the SHA-256 digest before it is started. The default mode of a new installation only *notifies*; *Automatic* is opt-in and runs the installer elevated when Corbie exits. The check can be switched off (*Off*) in the Updates panel.
+- **The update check** asks the GitHub API for the latest non-draft, non-pre-release release of this repository (so a pre-release is never offered as an update). The downloaded installer is compared with the size and, when GitHub provides one for the asset, the SHA-256 digest before it is started. The default mode of a new installation only *notifies*; *Automatic* is opt-in and runs the installer elevated when Corbie exits. The check can be switched off (*Off*) in the Updates panel.
 - **Local files**: settings and the empty-room picture (a photo of your room) in `%AppData%\Corbie`. The optional diagnostic log (`CORBIE_TRIGGER_LOG=1`) records events and timings, never image data.
 - **The optional phone source** opens a TCP listener (port 5000) and a UDP discovery responder (port 5001) only while *Phone (Wi-Fi)* is the selected source. The installer's Windows Firewall rules for them apply to the *private* network profile only. The frame stream is not encrypted or authenticated, so use it only on a network you trust.
 - **The virtual camera driver** (Softcam) is third-party code.
