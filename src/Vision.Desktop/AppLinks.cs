@@ -7,7 +7,7 @@ internal static class AppLinks
 
     public const string Repository = "Corbie";
 
-    /// <summary>Releases are matched by this file name: <c>Corbie-Setup-2.2.0.exe</c>.</summary>
+    /// <summary>Releases are matched by this file name: <c>Corbie-Setup-1.0.0.exe</c>.</summary>
     public const string InstallerPrefix = "Corbie-Setup-";
 
     public const string RepositoryUrl = "https://github.com/" + Owner + "/" + Repository;

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Makes the Softcam virtual camera (used by Corbie and by the original Vision) appear as "Vision Virtual Camera" in Teams, Zoom, Meet, Discord, OBS ...
+    Makes the Softcam virtual camera (used by Corbie and by the original Vision) appear as "Corbie Virtual Camera" in Teams, Zoom, Meet, Discord, Telegram, OBS ...
 
 .DESCRIPTION
     The virtual camera is the Softcam DirectShow filter. softcam.dll registers it as "DirectShow Softcam";
@@ -12,7 +12,7 @@
     Registering softcam.dll again (regsvr32) puts the stock name back; run this script once more then.
 
 .PARAMETER Name
-    The name to show. Default: Vision Virtual Camera.
+    The name to show. Default: Corbie Virtual Camera.
 
 .PARAMETER Restore
     Go back to the stock name, "DirectShow Softcam".
@@ -25,7 +25,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Name = 'Vision Virtual Camera',
+    [string]$Name = 'Corbie Virtual Camera',
     [switch]$Restore,
     [switch]$NoElevate
 )

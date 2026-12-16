@@ -13,17 +13,21 @@ namespace Vision.Desktop.VirtualCam;
 
 public sealed class SoftcamCamera : IDisposable
 {
-    /// <summary>The name Teams, Zoom, Meet and Discord should list for the virtual camera.</summary>
-    public const string DeviceName = "Vision Virtual Camera";
+    /// <summary>The name Teams, Zoom, Meet, Discord and Telegram list for the virtual camera.</summary>
+    public const string DeviceName = "Corbie Virtual Camera";
+
+    /// <summary>The name the early 2.2.0 preview builds registered; a PC that still carries it must not offer it as an input either.</summary>
+    private const string PreviewDeviceName = "Vision Virtual Camera";
 
     /// <summary>
-    /// True for the app's own virtual camera, under the name softcam.dll registers itself with ("DirectShow Softcam")
-    /// or the friendlier <see cref="DeviceName"/>. It must never be offered as an input: reading it would feed the
-    /// output back into the app.
+    /// True for the app's own virtual camera, under the name softcam.dll registers itself with ("DirectShow Softcam"),
+    /// the friendlier <see cref="DeviceName"/> or the name the preview builds used. It must never be offered as an
+    /// input: reading it would feed the output back into the app.
     /// </summary>
     public static bool IsOwnDevice(string displayName) =>
         displayName.Contains("Softcam", StringComparison.OrdinalIgnoreCase) ||
-        displayName.Contains(DeviceName, StringComparison.OrdinalIgnoreCase);
+        displayName.Contains(DeviceName, StringComparison.OrdinalIgnoreCase) ||
+        displayName.Contains(PreviewDeviceName, StringComparison.OrdinalIgnoreCase);
 
     // softcam.dll registers one DirectShow filter instance; its FriendlyName is what applications list.
     private const string InstancesKey = @"SOFTWARE\Classes\CLSID\{860BB310-5D01-11d0-BD3B-00A0C911CE86}\Instance";
@@ -31,7 +35,7 @@ public sealed class SoftcamCamera : IDisposable
 
     /// <summary>
     /// The name the virtual camera is registered under on this machine: "DirectShow Softcam" as registered by
-    /// softcam.dll, or "Vision Virtual Camera" once the installer or tools\Rename-VirtualCamera.ps1 has renamed it.
+    /// softcam.dll, or "Corbie Virtual Camera" once the installer or tools\Rename-VirtualCamera.ps1 has renamed it.
     /// </summary>
     public static string RegisteredName()
     {

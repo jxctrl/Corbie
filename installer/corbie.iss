@@ -1,5 +1,5 @@
 ﻿#ifndef AppVersion
-  #define AppVersion "2.2.0"
+  #define AppVersion "1.0.0"
 #endif
 
 #ifndef PublishDir
@@ -14,6 +14,8 @@
   #define AppUrl "https://github.com/jxctrl/Corbie"
 #endif
 #define AppExe "Corbie.exe"
+; The name Teams, Zoom, Discord, Telegram, Google Meet ... list for the virtual camera (the display name of the DirectShow filter's registration).
+#define CameraName "Corbie Virtual Camera"
 #define FramesPort "5000"
 #define DiscoveryPort "5001"
 
@@ -119,9 +121,11 @@ Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; \
 #endif
 Filename: "{sys}\regsvr32.exe"; Parameters: "/s ""{app}\softcam.dll"""; \
   StatusMsg: "{cm:RegisterCamera}"; Flags: runhidden waituntilterminated
-; Video-call apps list the camera as "Vision Virtual Camera" (the name this driver registration has always had) instead of the stock "DirectShow Softcam".
+; Video-call apps list the camera as "Corbie Virtual Camera" instead of the stock "DirectShow Softcam". Only the display name changes;
+; the filter, its CLSID and the DLL stay the ones the original Vision uses, so both keep working. regsvr32 (above) always resets the
+; name, which is why this step runs after it, and why uninstalling re-registers the original Vision's copy (see CurUninstallStepChanged).
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; \
-  Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Rename-VirtualCamera.ps1"" -NoElevate"; \
+  Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Rename-VirtualCamera.ps1"" -NoElevate -Name ""{#CameraName}"""; \
   Flags: runhidden waituntilterminated
 
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Corbie (frames)"""; Flags: runhidden waituntilterminated

@@ -69,7 +69,9 @@ public class DefaultCameraTests
 
     [Theory]
     [InlineData("DirectShow Softcam", true)]
-    [InlineData("Vision Virtual Camera", true)]
+    [InlineData("Corbie Virtual Camera", true)]
+    [InlineData("corbie virtual camera", true)]
+    [InlineData("Vision Virtual Camera", true)]   // the name the early 2.2.0 preview builds registered
     [InlineData("vision virtual camera", true)]
     [InlineData("Built-in Webcam", false)]
     [InlineData("Integrated Camera", false)]
@@ -86,8 +88,8 @@ public class VirtualCameraNameTests
         var text = "In Teams, Zoom or Discord, choose the “DirectShow Softcam” camera.";
 
         Assert.Equal(
-            "In Teams, Zoom or Discord, choose the “Vision Virtual Camera” camera.",
-            Vision.Desktop.Localization.Loc.WithVirtualCameraName(text, "Vision Virtual Camera"));
+            "In Teams, Zoom or Discord, choose the “Corbie Virtual Camera” camera.",
+            Vision.Desktop.Localization.Loc.WithVirtualCameraName(text, "Corbie Virtual Camera"));
     }
 
     [Theory]
