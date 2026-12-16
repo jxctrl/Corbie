@@ -134,7 +134,7 @@ Corbie is derived from [Vision](https://github.com/adamosmanski/Vision) and uses
 
 - Corbie installs next to Vision and does not replace it. **Do not run both at the same time.**
 - While Corbie is installed, the shared virtual camera is named **Corbie Virtual Camera** in every app, including in Vision. In Vision's own camera list, never choose it as Vision's *input*: that would feed the picture back into itself.
-- **Uninstalling Corbie** while Vision is installed registers Vision's own copy of the driver again, so Vision's camera goes back to its original registration and name (*DirectShow Softcam*). Without Vision, the virtual camera is removed.
+- **Uninstalling Corbie** while Vision is installed is designed to register Vision's own copy of the driver again, so that Vision's camera goes back to its original registration and name (*DirectShow Softcam*). Without Vision, the virtual camera is removed. (This hand-over has not been run on the 1.0.0 uninstaller yet; see [What has been tested](../README.md#what-has-been-tested).)
 - **Uninstalling or repairing Vision** while Corbie is installed removes or renames the shared camera. Run the Corbie installer again to bring it back.
 
 ## 8. Uninstall
