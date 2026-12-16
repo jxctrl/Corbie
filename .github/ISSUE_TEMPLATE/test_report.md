@@ -6,7 +6,7 @@ labels: testing
 
 **Do not attach camera images, room pictures or recordings.**
 
-Corbie has been verified with Microsoft Teams, Zoom, Discord, Telegram Desktop and Google Meet by its maintainer. Reports from other PCs, other applications and other versions of these applications are very welcome, whether it works or not.
+Corbie has been verified with Microsoft Teams, Zoom, Discord, Telegram Desktop and Google Meet by its maintainer (with the early preview build, before the camera was renamed). Reports from other PCs, other applications and other versions of these applications are very welcome, whether it works or not.
 
 - Corbie version:
 - Windows version / GPU / camera:

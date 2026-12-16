@@ -4,7 +4,7 @@ All notable changes to **Corbie**, an independently maintained project derived f
 
 ## 1.0.0 - first official release
 
-This is the **first official release of Corbie**, and Corbie's own numbering starts here. Early preview builds carried the number 2.2.0 (tag `v2.2.0`, published as a pre-release on 2026-12-16); that number continued Vision's 2.x numbering and is development history, not a Corbie release. In a live test on the maintainer's laptop (2026-12-16, preview build `a8d64b5`) the effect worked, hidden stayed hidden, and Corbie never brought the person back by itself; a faint trace can follow the hands while hidden. Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have been verified with Corbie by the maintainer. See *What has been tested* in the [README](README.md) and the [usage guide](docs/USAGE.md).
+This is the **first official release of Corbie**, and Corbie's own numbering starts here. Early preview builds carried the number 2.2.0 (tag `v2.2.0`, published as a pre-release on 2026-12-16); that number continued Vision's 2.x numbering and is development history, not a Corbie release. In a live test on the maintainer's laptop (2026-12-16, preview build `a8d64b5`) the effect worked, hidden stayed hidden, and Corbie never brought the person back by itself; a faint trace can follow the hands while hidden. Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have been verified with Corbie by the maintainer (with that preview build, before the camera was renamed; the new name was checked in Windows and in a browser, not inside each of these apps). See *What has been tested* in the [README](README.md) and the [usage guide](docs/USAGE.md).
 
 ### Corbie: the project
 

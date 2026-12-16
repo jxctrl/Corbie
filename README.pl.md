@@ -8,7 +8,7 @@
 
 *Corbie to dawne szkockie słowo oznaczające kruka.* Corbie jest niezależnie rozwijanym projektem, wywodzącym się z projektu [Vision](https://github.com/adamosmanski/Vision) Adama Osmańskiego (GPL-3.0), zob. *Licencja i autorstwo*.
 
-> **Corbie 1.0.0 to pierwsze oficjalne wydanie.** W teście na żywo na laptopie opiekuna projektu (około 16 minut, 27 przejść: znikanie i powrót pieczęcią dłoni oraz klawiszem **F11**) efekt działał, zostawałeś ukryty, dopóki sam nie wróciłeś, a Corbie nigdy nie przywrócił Cię sam. **Zoom, Microsoft Teams, Discord, Telegram Desktop i Google Meet zostały zweryfikowane z Corbie przez opiekuna projektu.** **Znany problem:** gdy jesteś ukryty, za poruszanymi dłońmi może ciągnąć się blady ślad. Nie twierdzimy, że problem „ducha” (zarysu ciała po zniknięciu) jest rozwiązany.
+> **Corbie 1.0.0 to pierwsze oficjalne wydanie.** W teście na żywo na laptopie opiekuna projektu (około 16 minut, 27 przejść: znikanie i powrót pieczęcią dłoni oraz klawiszem **F11**) efekt działał, zostawałeś ukryty, dopóki sam nie wróciłeś, a Corbie nigdy nie przywrócił Cię sam. **Zoom, Microsoft Teams, Discord, Telegram Desktop i Google Meet zostały zweryfikowane z Corbie przez opiekuna projektu** (z wczesną wersją wstępną, przed zmianą nazwy kamery; nową nazwę sprawdzono w Windows i w przeglądarce, nie wewnątrz każdej z tych aplikacji). **Znany problem:** gdy jesteś ukryty, za poruszanymi dłońmi może ciągnąć się blady ślad. Nie twierdzimy, że problem „ducha” (zarysu ciała po zniknięciu) jest rozwiązany.
 
 ## Instalacja i użycie
 
