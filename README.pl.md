@@ -32,7 +32,7 @@ Jeśli nie widzisz **Corbie Virtual Camera**: uruchom najpierw Corbie, zamknij a
 **Warto wiedzieć**
 
 - Dostępny jest wyłącznie interfejs DirectShow, więc tylko aplikacje 64-bitowe; niektóre aplikacje ze sklepu Microsoft Store mogą nie widzieć kamer DirectShow.
-- **Corbie i oryginalny Vision używają tego samego sterownika kamery wirtualnej. Nie uruchamiaj ich jednocześnie.** Gdy Corbie jest zainstalowany, wspólna kamera nazywa się *Corbie Virtual Camera* dla obu programów. Odinstalowanie Corbie przy zainstalowanym Vision ma zarejestrować ponownie kopię sterownika z Vision (zob. README.md, *What has been tested*).
+- **Corbie i oryginalny Vision używają tego samego sterownika kamery wirtualnej. Nie uruchamiaj ich jednocześnie.** Gdy Corbie jest zainstalowany, wspólna kamera nazywa się *Corbie Virtual Camera* dla obu programów. Odinstalowanie Corbie przy zainstalowanym Vision rejestruje ponownie kopię sterownika z Vision, więc kamera wraca do nazwy *DirectShow Softcam* (przetestowane; zob. README.md, *What has been tested*).
 - Masz wczesną wersję wstępną (numer 2.2.0)? Uruchom ten instalator na niej. Aplikacje, które zapamiętały starą nazwę kamery (*Vision Virtual Camera*), pokażą zwykłą kamerkę, dopóki znów nie wybierzesz **Corbie Virtual Camera**.
 - Odinstalowanie: **Ustawienia → Aplikacje → Zainstalowane aplikacje → Corbie**. Deinstalator pyta, czy usunąć ustawienia i zdjęcie pokoju z `%AppData%\Corbie` (domyślnie zostają).
 

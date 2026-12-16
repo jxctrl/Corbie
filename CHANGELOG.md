@@ -11,7 +11,7 @@ This is the **first official release of Corbie**, and Corbie's own numbering sta
 - **New name and identity.** The program is *Corbie* (`Corbie.exe`), with its own settings and room pictures in `%AppData%\Corbie`, its own installer identity, firewall rule names and Run-key entry, so it installs **next to** Vision instead of replacing it. Code namespaces and project folders keep the `Vision.*` names to keep merging from the original project easy. The virtual camera is named **Corbie Virtual Camera**.
 - **Based on Vision 2.1.1, not on 3.0.0.** Corbie branches from commit `6a6ce0f`. The original project released Vision 3.0.0 on 15 December 2026 (shared core, Linux port, its own hand-gesture trigger); that work is **not merged** into Corbie. The default branch here is `corbie`; the branches `main` and `dev` and the tags `v2.1.0`, `v2.1.1` and `v3.0.0` are the original project's and are kept unchanged; `v2.2.0` marks an early Corbie preview build and is development history, not a release.
 - **Updates come from this repository.** The update check reads this repository's releases (not the original project's), skips drafts and pre-releases, and new installations default to *Notify me only*.
-- **Shared virtual camera driver.** Corbie and Vision use the same Softcam filter (one fixed identity and the same DLL), so they must not run at the same time. While Corbie is installed the camera is named *Corbie Virtual Camera* for both programs. Uninstalling Corbie while Vision is installed is designed to register Vision's copy of the driver again; without Vision the camera is removed.
+- **Shared virtual camera driver.** Corbie and Vision use the same Softcam filter (one fixed identity and the same DLL), so they must not run at the same time. While Corbie is installed the camera is named *Corbie Virtual Camera* for both programs. Uninstalling Corbie while Vision is installed registers Vision's copy of the driver again (tested); without Vision the uninstaller removes the camera (reviewed, not run).
 - **New application icon.** The icon inherited from Vision closely resembles the Windows 11 Camera app icon, and its license could not be verified, so Corbie ships an original one instead: a crow from its own procedural model in front of a pale moon (`tools\Vision.EffectLab --icon`). The Android companion app uses the same picture.
 - Licensing and attribution: GPL-3.0, original copyright notices kept, third-party notices in English (`THIRD-PARTY-NOTICES.md`; the Polish original is `THIRD-PARTY-NOTICES.pl.md`), plus `SECURITY.md` and `CONTRIBUTING.md`.
 
@@ -46,7 +46,8 @@ This is the **first official release of Corbie**, and Corbie's own numbering sta
 - **Live test, preview build `2.2.0+a8d64b5`.** One laptop, one room, built-in 1280x720 webcam, about 16 minutes: 27 vanish and return transitions (21 by hand seal, 6 by **F11**), all completed. Hidden stayed hidden (longest stretch about 5 minutes, until the program was closed) and Corbie never brought the person back by itself. About 30 fps at the virtual camera and no frozen output. Since that build, the shipped code changed only in the version number, the camera's display name (and a rule that keeps the preview's old name out of the camera list) and the installer script.
 - **Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet** have been verified with Corbie by the maintainer (reported 2026-12-16, with the preview build above; the app versions and the browser were not recorded).
 - **Unit tests:** 148 desktop + 11 protocol pass on commit `5d6666c`.
-- **Installer:** the 1.0.0 installer is built from commit `5d6666c`. The 1.0.0 installer and uninstaller have not been run yet; the 2.2.0 preview installer was installed and started on the maintainer's PC.
+- **Installer and uninstaller (1.0.0, built from commit `5d6666c`)** were run on the maintainer's PC (not a clean machine; the original Vision 2.1.1 was installed): install over the 2.2.0 preview, uninstall, then a fresh install. The installed files matched the build output (433 of 437; the 4 left out on purpose are debug files), the installed licence and third-party notices equal the repository's, and the camera was registered as *Corbie Virtual Camera*. After the uninstall the registration and name were back to Vision's own (*DirectShow Softcam*) and the PC matched its state from before Corbie was installed, except for the kept data folder in `%AppData%\Corbie`. The fresh install ended in the same state as the first.
+- **Installed program:** Windows and Microsoft Edge list *Corbie Virtual Camera*; Edge opened it at 1280x720, 30 fps (181 frames in 6 seconds, visible and hidden); Settings shows *Corbie 1.0.0*; F11 vanish and return worked in a short scripted run (15 s hidden, no automatic change). The pictures themselves were not inspected.
 
 ### Known issues
 
@@ -58,7 +59,7 @@ This is the **first official release of Corbie**, and Corbie's own numbering sta
 ### Not verified yet
 
 - A second lighting condition, a 10-minute hidden period out of frame, and a long false-trigger check.
-- The 1.0.0 installer and uninstaller (install over the preview, hand-over of the shared camera to an installed Vision on uninstall, fresh install), the installer on a clean machine, and installing or uninstalling on a PC without the original Vision.
+- The installer on a clean machine, and installing or uninstalling Corbie on a PC without the original Vision (the uninstaller's own camera removal there, `regsvr32 /u`, was reviewed but not run).
 
 ## 2.1.1
 
