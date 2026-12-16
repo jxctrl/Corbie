@@ -4,7 +4,7 @@ All notable changes to **Corbie**, an independently maintained project derived f
 
 ## 2.2.0 - experimental preview (first Corbie release)
 
-This is a **preview**, not a stable release. In a live test on the author's laptop (2026-12-16, build `a8d64b5`) the effect worked, hidden stayed hidden, and Corbie never brought the person back by itself; a faint trace can follow the hands while hidden. Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have not been tested. See *What has been tested* in the [README](README.md).
+This is a **preview**, not a stable release. In a live test on the maintainer's laptop (2026-12-16, build `a8d64b5`) the effect worked, hidden stayed hidden, and Corbie never brought the person back by itself; a faint trace can follow the hands while hidden. Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have not been tested. See *What has been tested* in the [README](README.md).
 
 ### Corbie: the project
 
@@ -44,7 +44,7 @@ This is a **preview**, not a stable release. In a live test on the author's lapt
 
 - One laptop, one room, built-in 1280x720 webcam, about 16 minutes: 27 vanish and return transitions (21 by hand seal, 6 by **F11**), all completed. Hidden stayed hidden (longest stretch about 5 minutes, until the program was closed) and Corbie never brought the person back by itself. About 30 fps at the virtual camera and no frozen output.
 - Unit tests: 146 desktop + 11 protocol pass on commit `fecc5f3`.
-- Installer: installed and started on the author's PC (which also has Vision, .NET and the Visual C++ runtime); the installed program is byte-identical to the build tested live.
+- Installer: installed and started on the maintainer's PC (which also has Vision, .NET and the Visual C++ runtime); the installed program is byte-identical to the build tested live.
 
 ### Known issues
 

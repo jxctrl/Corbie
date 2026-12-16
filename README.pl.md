@@ -8,7 +8,7 @@
 
 *Corbie to dawne szkockie słowo oznaczające kruka.* Corbie jest niezależnie rozwijanym projektem, wywodzącym się z projektu [Vision](https://github.com/adamosmanski/Vision) Adama Osmańskiego (GPL-3.0), zob. *Licencja i autorstwo*.
 
-> **Status: wersja eksperymentalna (2.2.0).** W teście na żywo na laptopie autora (około 16 minut, 27 przejść: znikanie i powrót pieczęcią dłoni oraz klawiszem **F11**) efekt działał, zostawałeś ukryty, dopóki sam nie wróciłeś, a Corbie nigdy nie przywrócił Cię sam. **Znany problem:** gdy jesteś ukryty, za poruszanymi dłońmi może ciągnąć się blady ślad. **Zoom, Microsoft Teams, Discord, Telegram Desktop i Google Meet nie były jeszcze testowane.** Nie twierdzimy, że problem „ducha” (zarysu ciała po zniknięciu) jest rozwiązany.
+> **Status: wersja eksperymentalna (2.2.0).** W teście na żywo na laptopie opiekuna projektu (około 16 minut, 27 przejść: znikanie i powrót pieczęcią dłoni oraz klawiszem **F11**) efekt działał, zostawałeś ukryty, dopóki sam nie wróciłeś, a Corbie nigdy nie przywrócił Cię sam. **Znany problem:** gdy jesteś ukryty, za poruszanymi dłońmi może ciągnąć się blady ślad. **Zoom, Microsoft Teams, Discord, Telegram Desktop i Google Meet nie były jeszcze testowane.** Nie twierdzimy, że problem „ducha” (zarysu ciała po zniknięciu) jest rozwiązany.
 
 ## Jak to działa
 
@@ -85,7 +85,7 @@ Dostępny jest wyłącznie interfejs DirectShow (aplikacje 64-bitowe). **Żadna 
 - Płyta to nieruchome zdjęcie: rzeczy ruszające się w pustym pokoju (zasłona, ekran, zwierzę) wyglądają na zamrożone, gdy jesteś ukryty; rzeczy przestawione po kalibracji pojawiają się tam, gdzie były.
 - Wyjście ma stałe **1280×720 przy 30 kl./s**. Wyjście 1080p nie jest zaimplementowane.
 - Tylko DirectShow i tylko aplikacje 64-bitowe; testowano wyłącznie Windows 11 x64.
-- Instalator i pliki wykonywalne **nie są podpisane**. Instalator uruchomiono tylko na komputerze autora (który ma już .NET, środowisko Visual C++ i oryginalny Vision), więc to **nie jest test na czystym komputerze**; **odinstalowanie nie zostało jeszcze sprawdzone**.
+- Instalator i pliki wykonywalne **nie są podpisane**. Instalator uruchomiono tylko na komputerze opiekuna projektu (który ma już .NET, środowisko Visual C++ i oryginalny Vision), więc to **nie jest test na czystym komputerze**; **odinstalowanie nie zostało jeszcze sprawdzone**.
 - Kamera wirtualna ma w tej wersji nazwę **Vision Virtual Camera**; zmiana na *Corbie Virtual Camera* jest planowana.
 - Corbie nie dodaje własnej telemetrii, ale używana biblioteka ONNX Runtime może generować diagnostyczne zdarzenia śledzenia Windows (ETW); ta wersja ich nie wyłącza.
 - Kalibracja może się nie udać: w teście na żywo pierwsza próba się nie powiodła, druga tak. W razie potrzeby powtórz ją.
