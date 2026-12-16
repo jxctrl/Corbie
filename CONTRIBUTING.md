@@ -1,6 +1,6 @@
 # Contributing to Corbie
 
-Thank you for your interest. Corbie is an **experimental preview** fork of [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański, and help is welcome, especially **testing on other hardware and in real applications** (see the table in the [README](README.md#what-has-been-tested)).
+Thank you for your interest. Corbie is an **experimental preview**, derived from [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański and maintained separately from it, and help is welcome, especially **testing on other hardware and in real applications** (see the table in the [README](README.md#what-has-been-tested)).
 
 By contributing you agree that your contribution is licensed under the **GNU General Public License v3.0**, like the rest of the project ([LICENSE](LICENSE)).
 
@@ -50,7 +50,7 @@ dotnet test  Vision.Windows.slnf -c Release
 
 ## Pull requests
 
-1. Fork the repository and create a branch from `main`.
+1. Fork the repository and create a branch from `corbie` (the default branch; `main` and `dev` hold the original project's code).
 2. Keep the change focused; describe what it does, why, and **how you tested it** (unit tests / build / launch / live camera / virtual camera / a named application).
 3. Add an entry to [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
 4. Make sure `dotnet build` and `dotnet test` pass.
@@ -58,7 +58,7 @@ dotnet test  Vision.Windows.slnf -c Release
 
 ## Staying in sync with the original project
 
-The original project keeps evolving: its 3.0.0 (shared `Vision.Desktop.Core`, Windows and Linux hosts, its own hand-gesture trigger) is **not merged into Corbie yet**. Corbie's default branch is `corbie`, which branches from the original's 2.1.1; `main` is an untouched copy of the original `main`. A trial merge of 3.0.0 into Corbie produced about 50 conflicting paths, many of them design decisions (two hand-gesture implementations, the split of the old `Vision.Desktop` project, where the Windows-only 3D renderer belongs), so please discuss in an issue before starting. To bring the original's changes in:
+The original project keeps evolving: its 3.0.0 (shared `Vision.Desktop.Core`, Windows and Linux hosts, its own hand-gesture trigger) is **not merged into Corbie yet**. Corbie's default branch is `corbie`, which branches from the original's 2.1.1; `main` and `dev` are untouched copies of the original's branches. A trial merge of 3.0.0 into Corbie produced about 50 conflicting paths, many of them design decisions (two hand-gesture implementations, the split of the old `Vision.Desktop` project, where the Windows-only 3D renderer belongs), so please discuss in an issue before starting. To bring the original's changes in:
 
 ```powershell
 git remote add upstream https://github.com/adamosmanski/Vision.git

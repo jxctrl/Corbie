@@ -6,9 +6,9 @@
 
 **Corbie** zamienia kamerkę w Windows w efekt „zastąpienia krukami” w stylu anime: rozpadasz się na stado animowanych kruków 3D, kruki odlatują i w kadrze zostaje prawdziwy, pusty pokój, a pieczęć dłoni (albo **F11**) przywraca Cię z powrotem. Obraz trafia do **kamery wirtualnej**, którą wybierzesz w aplikacjach do rozmów wideo i do streamingu. Mikrofon i dźwięk nie są zmieniane.
 
-*Corbie to dawne szkockie słowo oznaczające kruka.* Program jest forkiem projektu [Vision](https://github.com/adamosmanski/Vision) Adama Osmańskiego (GPL-3.0), zob. *Licencja i autorstwo*.
+*Corbie to dawne szkockie słowo oznaczające kruka.* Corbie jest niezależnie rozwijanym projektem, wywodzącym się z projektu [Vision](https://github.com/adamosmanski/Vision) Adama Osmańskiego (GPL-3.0), zob. *Licencja i autorstwo*.
 
-> **Status: wersja eksperymentalna (2.2.0).** Efekt działa w testach autora, ale nowe zastępowanie tła „czystą płytą pokoju” **nie zostało jeszcze sprawdzone w prawdziwym pokoju**, a **Microsoft Teams, Zoom, Telegram Desktop, Discord i Google Meet nie były testowane**. Nie twierdzimy, że problem „ducha” (zarysu ciała po zniknięciu) jest definitywnie rozwiązany.
+> **Status: wersja eksperymentalna (2.2.0).** W teście na żywo na laptopie autora (około 16 minut, 27 przejść: znikanie i powrót pieczęcią dłoni oraz klawiszem **F11**) efekt działał, zostawałeś ukryty, dopóki sam nie wróciłeś, a Corbie nigdy nie przywrócił Cię sam. **Znany problem:** gdy jesteś ukryty, za poruszanymi dłońmi może ciągnąć się blady ślad. **Zoom, Microsoft Teams, Discord, Telegram Desktop i Google Meet nie były jeszcze testowane.** Nie twierdzimy, że problem „ducha” (zarysu ciała po zniknięciu) jest rozwiązany.
 
 ## Jak to działa
 
@@ -29,7 +29,7 @@ Kamerka nie widzi tego, co jest za Tobą, dlatego Corbie potrzebuje jednorazowej
 
 ## Instalacja
 
-Instalatory będą w zakładce [Releases](https://github.com/jxctrl/Corbie/releases). Pierwsze wydanie jest przygotowane jako wersja robocza, dopóki instalator nie zostanie sprawdzony na czystym komputerze; do tego czasu zbuduj go sam (zob. README.md, *Building from source*).
+Instalatory są w zakładce [Releases](https://github.com/jxctrl/Corbie/releases); Corbie 2.2.0 jest tam opublikowany jako **wersja wstępna** (pre-release). Aby zbudować instalator samodzielnie, zob. README.md, *Building from source*.
 
 1. Pobierz `Corbie-Setup-<wersja>.exe` i porównaj jego SHA-256 z wartością w opisie wydania: `Get-FileHash .\Corbie-Setup-<wersja>.exe -Algorithm SHA256`.
 2. Uruchom instalator. **Nie jest podpisany certyfikatem**, więc SmartScreen może ostrzegać: **Więcej informacji → Uruchom mimo to**. Windows raz poprosi o uprawnienia administratora (rejestracja kamery wirtualnej).
@@ -81,11 +81,14 @@ Dostępny jest wyłącznie interfejs DirectShow (aplikacje 64-bitowe). **Żadna 
 
 ## Znane ograniczenia
 
-- Problem „ducha” **nie jest uznany za rozwiązany**: zastępowanie płytą pokoju jest zaimplementowane i przeszło testy na danych syntetycznych oraz test offline na nagraniu, ale autor **nie sprawdził go jeszcze na żywo w prawdziwym pokoju**.
+- **Ślady za poruszanymi dłońmi.** W teście na żywo (jeden pokój, jedno oświetlenie) osoba była całkowicie zasłonięta, ale gdy ruszałeś dłońmi, ciągnął się za nimi blady ślad. Problem „ducha” **nie jest uznany za rozwiązany**; po zmianie światła tylko w części pokoju może też zostać blady zarys lub skok jasności.
 - Płyta to nieruchome zdjęcie: rzeczy ruszające się w pustym pokoju (zasłona, ekran, zwierzę) wyglądają na zamrożone, gdy jesteś ukryty; rzeczy przestawione po kalibracji pojawiają się tam, gdzie były.
 - Wyjście ma stałe **1280×720 przy 30 kl./s**. Wyjście 1080p nie jest zaimplementowane.
 - Tylko DirectShow i tylko aplikacje 64-bitowe; testowano wyłącznie Windows 11 x64.
-- Instalator i pliki wykonywalne **nie są podpisane**; kroki instalatora wymagające administratora nie zostały jeszcze sprawdzone na czystym komputerze.
+- Instalator i pliki wykonywalne **nie są podpisane**. Instalator uruchomiono tylko na komputerze autora (który ma już .NET, środowisko Visual C++ i oryginalny Vision), więc to **nie jest test na czystym komputerze**; **odinstalowanie nie zostało jeszcze sprawdzone**.
+- Kamera wirtualna ma w tej wersji nazwę **Vision Virtual Camera**; zmiana na *Corbie Virtual Camera* jest planowana.
+- Corbie nie dodaje własnej telemetrii, ale używana biblioteka ONNX Runtime może generować diagnostyczne zdarzenia śledzenia Windows (ETW); ta wersja ich nie wyłącza.
+- Kalibracja może się nie udać: w teście na żywo pierwsza próba się nie powiodła, druga tak. W razie potrzeby powtórz ją.
 - Aplikacja na Androida z oryginalnego projektu jest w repozytorium, ale nie była tu budowana ani testowana.
 - Rozpoznawanie pieczęci może się mylić zależnie od światła i ułożenia dłoni; niezawodną rezerwą jest **F11**.
 
@@ -93,8 +96,8 @@ Dostępny jest wyłącznie interfejs DirectShow (aplikacje 64-bitowe). **Żadna 
 
 Corbie jest wolnym oprogramowaniem na licencji **GNU GPL v3.0** ([LICENSE](LICENSE)).
 
-- **Dzieło oryginalne:** Vision, Copyright © Adam Osmański, <https://github.com/adamosmanski/Vision>, GPL-3.0. Corbie powstał z wersji 2.1.1 (commit `6a6ce0f`, fork wykonano w grudniu 2026). Zachowano oryginalne informacje o prawach autorskich i licencji oraz pełną historię commitów.
-- **Oryginał poszedł naprzód, a Corbie jeszcze nie.** 15 grudnia 2026 autor wydał Vision 3.0.0 (commit `0074e05`, tag `v3.0.0`): wspólny rdzeń aplikacji, port na Linuksa i własny wyzwalacz gestem dłoni. Corbie 2.2.0 **bazuje na wersji 2.1.1 i nie zawiera tych zmian**. Włączenie 3.0.0 to niewykonana praca: oba projekty zmieniały te same miejsca (układ projektów, gesty dłoni, skróty), więc wymaga decyzji projektowych, a nie mechanicznego scalenia. Domyślną gałęzią tego repozytorium jest `corbie`; `main` powstała jako kopia oryginalnego `main` (3.0.0) i pozostaje nietknięta.
+- **Dzieło oryginalne:** Vision, Copyright © Adam Osmański, <https://github.com/adamosmanski/Vision>, GPL-3.0. Corbie powstał z wersji 2.1.1 (commit `6a6ce0f`; prace nad Corbie rozpoczęto w grudniu 2026) i jest rozwijany osobno. Zachowano oryginalne informacje o prawach autorskich i licencji oraz pełną historię commitów.
+- **Oryginał poszedł naprzód, a Corbie jeszcze nie.** 15 grudnia 2026 autor wydał Vision 3.0.0 (commit `0074e05`, tag `v3.0.0`): wspólny rdzeń aplikacji, port na Linuksa i własny wyzwalacz gestem dłoni. Corbie 2.2.0 **bazuje na wersji 2.1.1 i nie zawiera tych zmian**. Włączenie 3.0.0 to niewykonana praca: oba projekty zmieniały te same miejsca (układ projektów, gesty dłoni, skróty), więc wymaga decyzji projektowych, a nie mechanicznego scalenia. Własna praca Corbie jest na domyślnej gałęzi `corbie`, a jego wydania w zakładce Releases. Gałęzie `main` i `dev` oraz tagi `v2.1.0`, `v2.1.1` i `v3.0.0` pochodzą z historii oryginalnego projektu i zostają bez zmian ze względu na autorstwo; nie są wydaniami Corbie.
 - **Zmiany (grudzień 2026)**, Copyright © Corbie contributors, również GPL-3.0: kruki 3D rysowane na GPU (oryginalne kruki 2D zostają jako rezerwa), kalibracja pustego pokoju i zastępowanie płytą, trwały stan „ukryty”, wykrywanie pieczęci dłoni, skrót zapasowy F11, dziennik diagnostyczny, instalator i skrypty pakowania, testy oraz zmiana nazwy na Corbie. Szczegóły: [CHANGELOG.md](CHANGELOG.md) i historia gita.
 - **Składniki zewnętrzne:** [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (wersja angielska obowiązuje; oryginał po polsku: [THIRD-PARTY-NOTICES.pl.md](THIRD-PARTY-NOTICES.pl.md)).
 - Przycisk ☕ w Ustawieniach otwiera stronę wsparcia **oryginalnego projektu Vision**; Corbie nie ma własnej strony wpłat.

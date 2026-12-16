@@ -1,15 +1,15 @@
 # Changelog
 
-All notable changes to **Corbie**. Corbie is a fork of [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański. The entries from 2.1.1 downwards describe the original project and use its name, *Vision*; they are kept as they were.
+All notable changes to **Corbie**, an independently maintained project derived from [Vision](https://github.com/adamosmanski/Vision) by Adam Osmański. The entries from 2.1.1 downwards describe the original project and use its name, *Vision*; they are kept as they were.
 
 ## 2.2.0 - experimental preview (first Corbie release)
 
-This is a **preview**, not a stable release. The new clean-plate background replacement has not yet been checked in a real room, and Microsoft Teams, Zoom, Telegram Desktop, Discord and Google Meet have not been tested. See the *What has been tested* table in the [README](README.md).
+This is a **preview**, not a stable release. In a live test on the author's laptop (2026-12-16, build `a8d64b5`) the effect worked, hidden stayed hidden, and Corbie never brought the person back by itself; a faint trace can follow the hands while hidden. Zoom, Microsoft Teams, Discord, Telegram Desktop and Google Meet have not been tested. See *What has been tested* in the [README](README.md).
 
-### Corbie: the fork
+### Corbie: the project
 
 - **New name and identity.** The program is *Corbie* (`Corbie.exe`), with its own settings and room pictures in `%AppData%\Corbie`, its own installer identity, firewall rule names and Run-key entry, so it installs **next to** Vision instead of replacing it. Code namespaces and project folders keep the `Vision.*` names to keep merging from the original project easy. The virtual camera keeps the name **Vision Virtual Camera** (it belongs to the shared driver registration).
-- **Based on Vision 2.1.1, not on 3.0.0.** Corbie branches from commit `6a6ce0f`. The original project released Vision 3.0.0 on 15 December 2026 (shared core, Linux port, its own hand-gesture trigger); that work is **not merged** into Corbie. The default branch here is `corbie`; `main` is an untouched copy of the original `main`.
+- **Based on Vision 2.1.1, not on 3.0.0.** Corbie branches from commit `6a6ce0f`. The original project released Vision 3.0.0 on 15 December 2026 (shared core, Linux port, its own hand-gesture trigger); that work is **not merged** into Corbie. The default branch here is `corbie`; the branches `main` and `dev` and the tags `v2.1.0`, `v2.1.1` and `v3.0.0` are the original project's and are kept unchanged.
 - **Updates come from this repository.** The update check reads this repository's releases (not the original project's), skips drafts and pre-releases, and new installations default to *Notify me only*.
 - **Shared virtual camera driver.** Corbie and Vision use the same Softcam registration, so they must not run at the same time. The Corbie uninstaller leaves the driver registered if Vision is still installed.
 - **New application icon.** The icon inherited from Vision closely resembles the Windows 11 Camera app icon, and its license could not be verified, so Corbie ships an original one instead: a crow from its own procedural model in front of a pale moon (`tools\Vision.EffectLab --icon`). The Android companion app uses the same picture.
@@ -40,12 +40,24 @@ This is a **preview**, not a stable release. The new clean-plate background repl
 
 - The old "learned room" concealment (`LearnedBackgroundConcealment`, `CleanPlateConcealment`), replaced by the calibrated plate.
 
+### Verified live (2026-12-16, build `2.2.0+a8d64b5`)
+
+- One laptop, one room, built-in 1280x720 webcam, about 16 minutes: 27 vanish and return transitions (21 by hand seal, 6 by **F11**), all completed. Hidden stayed hidden (longest stretch about 5 minutes, until the program was closed) and Corbie never brought the person back by itself. About 30 fps at the virtual camera and no frozen output.
+- Unit tests: 146 desktop + 11 protocol pass on commit `fecc5f3`.
+- Installer: installed and started on the author's PC (which also has Vision, .NET and the Visual C++ runtime); the installed program is byte-identical to the build tested live.
+
+### Known issues
+
+- **Traces can follow the hands while hidden.** The clean-plate replacement hides the person, but when the hands move in the frame a faint trace was seen following them. Not solved.
+- Calibration can fail and have to be repeated (the first attempt failed in the live test).
+- The virtual camera is listed as **Vision Virtual Camera** in this release.
+- ONNX Runtime's Windows diagnostic trace events are not switched off; Corbie adds no telemetry of its own.
+
 ### Not verified yet
 
-- The clean-plate replacement in a real room (it passed synthetic tests and an offline test on a recorded clip).
-- Live hand-seal transitions with the final build, the F11 toggle end to end, and a hidden period longer than a minute with a real camera.
-- The installer's administrator steps on a clean machine.
-- Microsoft Teams, Zoom, Telegram Desktop, Discord, Google Meet.
+- A second lighting condition, a 10-minute hidden period out of frame, and a long false-trigger check.
+- The installer on a clean machine, and the uninstaller (including the hand-over of the shared virtual camera to an installed Vision).
+- Zoom, Microsoft Teams, Telegram Desktop, Discord, Google Meet.
 
 ## 2.1.1
 
